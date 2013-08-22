@@ -81,6 +81,3 @@ Example: To start an interactive job with time limit of 1 hour, using up to 1GB 
 ```
 srun --pty -I --mem=1000M --partition=active --gres=gpu:1 --constraint=gtxtitan tcsh
 ```
-
-If you're using the GitHub for Mac, simply sync your repository and you'll see the new branch.
-
