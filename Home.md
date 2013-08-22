@@ -7,9 +7,9 @@ The cBio cluster consists of 30 Exxact dual-socket E5-2665 2.4GHz nodes (32 hype
 
 There are 30 compute nodes in the cluster, each containing
 * 2x [Intel Xeon E5-2665 2.4GHz CPUs](http://ark.intel.com/products/64597/) in [hyperthreaded](http://en.wikipedia.org/wiki/Hyper-threading) mode, providing a total of 32 threads per node
-* 256GB memory
+* 256GB memory (16 x 16GB DDR3 1600MHz ECC/Reg server memory)
 * 4x NVIDIA GPUs per node, either [4GB GTX-680s](http://www.geforce.com/hardware/desktop-gpus/geforce-gtx-680/specifications) [20 nodes] or [6GB GTX-Titans](http://www.geforce.com/hardware/desktop-gpus/geforce-gtx-titan/specifications) [10 nodes]
-* 10GE ethernet interfaces connected to a [Dell PowerConnect 8164F 10GE 48-port switch](http://www.dell.com/us/business/p/powerconnect-8100/pd)
+* 10GE ethernet interfaces connected to a [Dell PowerConnect 8164F 10GE 48-port switch](http://www.dell.com/us/business/p/powerconnect-8100/pd) [Intel E10G42BTDA Server Adapter X520-DA2 10Gbps PCIe 2.0 x8 2xSFP+ ports](http://ark.intel.com/products/39776/Intel-Ethernet-Converged-Network-Adapter-X520-DA2)
 * 1GE ipKVM and IMPI2.0 compliant management interfaces connected to a [Dell PowerConnect 2848 1GE 48-port switch](http://www.dell.com/us/business/p/powerconnect-2800/pd)
 
 The compute nodes are provided by [Exxact Corp](http://exxactcorp.com/).  See [this link](http://exxactcorp.com/index.php/solution/solu_detail/73) for an image of the node chassis.
