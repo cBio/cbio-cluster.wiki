@@ -148,6 +148,8 @@ Example single CPU job with 24-hour time limit:
 #SBATCH --ntasks-per-node=1
 #SBATCH --output=slurm-%j.stdout
 #SBATCH --error=slurm-%j.stderr
+
+progname
 ```
 
 Example 6-process MPI job with 12-hour time limit:
@@ -186,11 +188,35 @@ Example:
 
 # This environment variable currently needs to be manually set to work around a slurm bug.
 SETENV CUDA_VISIBLE_DEVICES 0,1,2,3
+
+mpirun -bootstrap slurm progname [arguments...]
 ```
 
 Using less than 4 GPUs requires CUDA_VISIBLE_DEVICES be set by hand for each GPU number due to a bug in how slurm currently numbers GPU devices.
 
 ## Monitoring batch jobs
+
+### slurm job monitoring commands
+
+`qstat` will print out information about what is running in the queue, and takes typical arguments such as `-u username`.
+
+`sinfo` will print useful information about the queue:
+```tcsh
+> sinfo
+PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
+batch*       up   infinite      3  down* gpu-1-[12-13,15]
+batch*       up   infinite      2  drain gpu-2-7,gpu-3-9
+batch*       up   infinite     24    mix gpu-1-[4-11,14,16-17],gpu-2-[4-6,8-17]
+active       up    2:00:00      3  down* gpu-1-[12-13,15]
+active       up    2:00:00      2  drain gpu-2-7,gpu-3-9
+active       up    2:00:00     24    mix gpu-1-[4-11,14,16-17],gpu-2-[4-6,8-17]
+gpu          up   infinite      3  down* gpu-1-[12-13,15]
+gpu          up   infinite      2  drain gpu-2-7,gpu-3-9
+gpu          up   infinite     24    mix gpu-1-[4-11,14,16-17],gpu-2-[4-6,8-17]
+```
+`sinfo -l` provides this information in a "long" form.
+
+`scontrol show node` will show information about the status and capabilities of all nodes.
 
 ## Interactive jobs
 
