@@ -136,10 +136,41 @@ The batch queue system is still undergoing trials and tuning.  We currently use 
 
 ## Submitting jobs to the batch queue system
 
+Example single CPU job with 24-hour time limit:
+```tcsh
+#!/bin/tcsh
+#  Batch script for single thread CPU job.
+#
+#SBATCH --job-name=jobname
+#SBATCH --time=12:00:00
+#SBATCH --partition=batch
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --output=slurm-%j.stdout
+#SBATCH --error=slurm-%j.stderr
+```
+
+Example 6-process MPI job with 12-hour time limit:
+```tcsh
+#!/bin/tcsh
+#  Batch script for single thread CPU job.
+#
+#SBATCH --job-name=jobname
+#SBATCH --time=12:00:00
+#SBATCH --partition=batch
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=6
+#SBATCH --output=slurm-%j.stdout
+#SBATCH --error=slurm-%j.stderr
+
+mpirun -bootstrap slurm progname
+```
+where the `-bootstrap slurm` instructs the hydra `mpirun` version to take information about the number of processes to launch from the environment variables set by slurm.
+
 ## Submitting GPU jobs to the batch queue system
 
 Example:
-```
+```tcsh
 #!/bin/tcsh
 #  Batch script for MPI GPU job on the cbio cluster
 #  utilizing 4 GPUs, with one thread/GPU
@@ -152,7 +183,12 @@ Example:
 #SBATCH --output=jobname-%j.stdout
 #SBATCH --error=jobname-%j.stderr
 #SBATCH --gres=gpu:4
+
+# This environment variable currently needs to be manually set to work around a slurm bug.
+SETENV CUDA_VISIBLE_DEVICES 0,1,2,3
 ```
+
+Using less than 4 GPUs requires CUDA_VISIBLE_DEVICES be set by hand for each GPU number due to a bug in how slurm currently numbers GPU devices.
 
 ## Monitoring batch jobs
 
