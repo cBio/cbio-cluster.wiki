@@ -1,8 +1,8 @@
-### Overview
+# Overview
 
 The cBio cluster consists of 30 Exxact dual-socket E5-2665 2.4GHz nodes (32 hyperthreads/node) with 256GB of memory.  Each node is configured with 4x NVIDIA GTX-680 [20 nodes] or 4x GTX-Titan [10 nodes] GPUs.
 
-### System configuration
+## System configuration
 
 There are 30 compute nodes in the cluster, each containing
 * 2x [Intel Xeon E5-2665 2.4GHz CPUs](http://ark.intel.com/products/64597/) in [hyperthreaded](http://en.wikipedia.org/wiki/Hyper-threading) mode, providing a total of 32 threads per node
@@ -13,7 +13,7 @@ There are 30 compute nodes in the cluster, each containing
 
 The compute nodes are provided by [Exxact Corp](http://exxactcorp.com/).  See [this link](http://exxactcorp.com/index.php/solution/solu_detail/73) for an image of the node chassis.
 
-### Storage subsystem
+# Storage subsystem
 
 ## Storage overview
 Fast local filesystem storage for the cluster is provided by a [GPFS](http://www-03.ibm.com/systems/software/gpfs/) filesystem hosted on Dell servers.  This filesystem is intended for caching local datasets and production storage, rather than long-term data archival.  This storage is shared by all cBio groups, and quotas will be enforced after a friendly user period ends.
@@ -26,7 +26,7 @@ Fast local filesystem storage for the cluster is provided by a [GPFS](http://www
 
 ## Architecture
 
-### System access
+# System access
 
 ## Obtaining access
 
@@ -36,7 +36,7 @@ Fast local filesystem storage for the cluster is provided by a [GPFS](http://www
 
 Password-based login is not currently supported.  Login via activation of trusted ssh access is currently the only login method supported.
 
-### Globally-installed software
+# Globally-installed software
 
 ## Installed software packages
 
@@ -44,9 +44,9 @@ Password-based login is not currently supported.  Login via activation of truste
 
 ## Requesting installation of additional software
 
-### Compiling code on the cluster
+# Compiling code on the cluster
 
-### Running jobs on the cluster
+# Running jobs on the cluster
 
 ## Batch queue system overview
 The batch queue system is still undergoing trials and tuning.  We currently use the [slurm](https://computing.llnl.gov/linux/slurm/) batch queue system (see below).
@@ -84,14 +84,3 @@ srun --pty -I --mem=1000M --partition=active --gres=gpu:1 --constraint=gtxtitan 
 
 If you're using the GitHub for Mac, simply sync your repository and you'll see the new branch.
 
-### Designer Templates
-We've crafted some handsome templates for you to use. Go ahead and continue to layouts to browse through them. You can easily go back to edit your page before publishing. After publishing your page, you can revisit the page generator and switch to another theme. Your Page content will be preserved if it remained markdown format.
-
-### Rather Drive Stick?
-If you prefer to not use the automatic generator, push a branch named `gh-pages` to your repository to create a page manually. In addition to supporting regular HTML content, GitHub Pages support Jekyll, a simple, blog aware static site generator written by our own Tom Preston-Werner. Jekyll makes it easy to create site-wide headers and footers without having to copy them across every page. It also offers intelligent blog support and other advanced templating features.
-
-### Authors and Contributors
-You can @mention a GitHub username to generate a link to their profile. The resulting `<a>` element will link to the contributor's GitHub Profile. For example: In 2007, Chris Wanstrath (@defunkt), PJ Hyett (@pjhyett), and Tom Preston-Werner (@mojombo) founded GitHub.
-
-### Support or Contact
-Having trouble with Pages? Check out the documentation at http://help.github.com/pages or contact support@github.com and we’ll help you sort it out.
