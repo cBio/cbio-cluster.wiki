@@ -1,9 +1,8 @@
-### MSKCC cBio Cluster User Guide
+### Overview
 
-## Overview
 The cBio cluster consists of 30 Exxact dual-socket E5-2665 2.4GHz nodes (32 hyperthreads/node) with 256GB of memory.  Each node is configured with 4x NVIDIA GTX-680 [20 nodes] or 4x GTX-Titan [10 nodes] GPUs.
 
-## System configuration
+### System configuration
 
 There are 30 compute nodes in the cluster, each containing
 * 2x [Intel Xeon E5-2665 2.4GHz CPUs](http://ark.intel.com/products/64597/) in [hyperthreaded](http://en.wikipedia.org/wiki/Hyper-threading) mode, providing a total of 32 threads per node
@@ -14,47 +13,47 @@ There are 30 compute nodes in the cluster, each containing
 
 The compute nodes are provided by [Exxact Corp](http://exxactcorp.com/).  See [this link](http://exxactcorp.com/index.php/solution/solu_detail/73) for an image of the node chassis.
 
-## Storage subsystem
+### Storage subsystem
 
-# Overview
+## Storage overview
 Fast local filesystem storage for the cluster is provided by a [GPFS](http://www-03.ibm.com/systems/software/gpfs/) filesystem hosted on Dell servers.  This filesystem is intended for caching local datasets and production storage, rather than long-term data archival.  This storage is shared by all cBio groups, and quotas will be enforced after a friendly user period ends.
 
-# Home directories
+## Home directories
 
-# Group shared directories
+## Group shared directories
 
-# Local node scratch space
+## Local node scratch space
 
-# Architecture
+## Architecture
 
-## System access
+### System access
 
-# Obtaining access
+## Obtaining access
 
-# Logging in
+## Logging in
 
-# Passwords
+## Passwords
 
 Password-based login is not currently supported.  Login via activation of trusted ssh access is currently the only login method supported.
 
-## Globally-installed software
+### Globally-installed software
 
-# Installed software packages
+## Installed software packages
 
-# Modules
+## Modules
 
-# Requesting installation of additional software
+## Requesting installation of additional software
 
-## Compiling code on the cluster
+### Compiling code on the cluster
 
-## Running jobs on the cluster
+### Running jobs on the cluster
 
-# Batch queue system overview
+## Batch queue system overview
 The batch queue system is still undergoing trials and tuning.  We currently use the [slurm](https://computing.llnl.gov/linux/slurm/) batch queue system (see below).
 
-# Submitting jobs to the batch queue system
+## Submitting jobs to the batch queue system
 
-# Submitting GPU jobs to the batch queue system
+## Submitting GPU jobs to the batch queue system
 
 Example:
 ```
@@ -72,9 +71,9 @@ Example:
 #SBATCH --gres=gpu:4
 ```
 
-# Monitoring batch jobs
+## Monitoring batch jobs
 
-# Interactive jobs
+## Interactive jobs
 
 You can use `srun --pty -I --partition=active` to start interactive jobs.
 
