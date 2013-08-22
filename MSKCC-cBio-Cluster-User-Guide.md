@@ -57,17 +57,73 @@ The storage subsystem consists of
 
 ## Obtaining access
 
-## Logging in
+Email Kadeem Ho Sang `<hosangk@mskcc.org>` with your full name, email address, mobile phone number (in case we have to contact you in emergencies during the "friendly user period"), UID/GID, and `ssh` public keys to obtain access.
+
+Your `ssh` public key on *nix systems is generally found in your home directory under one of the following filenames:
+```tcsh
+~/.ssh/id_rsa.pub
+~/.ssh/id_dsa.pub
+```
+If you do not have such a file, generate an ssh public key:
+```tcsh
+ssh-keygen -t dsa
+```
+and follow the prompts.
 
 ## Passwords
 
-Password-based login is not currently supported.  Login via activation of trusted ssh access is currently the only login method supported.
+Password-based login is not currently supported.  Login via activation of trusted `ssh` access is currently the only login method supported.  Your `ssh` public keys for any machines you log in from must be submitted and used for access.
+
+## Logging in
+
+You can `ssh` to `sd.cbio.mskcc.org` to log in:
+
+```tcsh
+ssh username@sd.cbio.mskcc.org
+```
 
 # Globally-installed software
 
 ## Installed software packages
 
+### Matlab
+
 ## Modules
+
+The cluster makes use of a `module` environment for managing software packages where it is important to provide users with several different versions.  The `module` environment makes it easy to configure your software versions quickly and conveniently.
+
+To see the various options available, type
+```tcsh
+> module
+```
+To list currently loaded modules and versions:
+```tcsh
+> module list
+Currently Loaded Modulefiles:
+  1) gcc/4.8.1        2) mpich2_eth/1.5   3) cuda/5.5         4) cmake/2.8.10.2
+```
+To list all available modules that can be loaded:
+```tcsh
+> module avail
+```
+To add a new module, use `module add`:
+```tcsh
+> module add cuda/5.5
+```
+The number that comes after the module name followed by a slash is the version number of the software.
+More information about available modules can be obtained with the `module show` command:
+```tcsh
+> module show cuda/5.5
+-------------------------------------------------------------------
+/etc/modulefiles/cuda/5.5:
+
+module-whatis    cuda 
+module-whatis    Version: 5.5 beta 
+module-whatis    Description: cuda toolkit 
+prepend-path     PATH /usr/local/cuda-5.5/bin 
+prepend-path     LD_LIBRARY_PATH /usr/local/cuda-5.5/lib:/opt/cuda-5.5/lib64 
+-------------------------------------------------------------------
+```
 
 ## Requesting installation of additional software
 
