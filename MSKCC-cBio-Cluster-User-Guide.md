@@ -26,17 +26,32 @@ Home directories are located in `/cbio/xxlab/home`, where `xxlab` denotes the la
 
 Group shared directories are located in `/cbio/xxlab/share`, and are intended for storing software or datasets that are shared among the group.  This directory and its contents are made group-writeable by default.  This directory will also be backed up, but less frequently than home directories.
 
-For software shared by a research
-
 ## Group project directories
 
+Group project directories are located in `/cbio/xxlab/projects`, and are intended to host large active research projects that may be shared within the laboratory.  These directories will also be backed up, though less frequently than home directories.
+
+## Non-backup group storage
+
+Groups also have non-backup group storage located in `/cbio/xxlab/nobackup` that can host large dataset mirrors that are not irreplaceable.  These directories will not be backed up.
+
+## Quotas
+
+The total storage space accessible to all groups is limited.  Quotas are not currently enforced, but will be imposed as the disk starts to fill up.  The quotas will be posted here when this occurs.
+
 ## Local node scratch space
+
+Each node has 3.3TB of scratch space accessible in `/scratch`.  Note that `/tmp` very limited in space, and only has a few GB free, so you should use `/scratch` as your temporary directory instead.  Node scratch directories are local only to the compute node, are never backed up, are shared amongst all groups, and are only RAID0 (striping) and therefore provide no guarantees of data persistence.
 
 ## Backups
 
 **Note that the backup server is not yet functioning.**
 
 ## Architecture
+
+The storage subsystem consists of
+* 2x [Dell PowerEdge R720](http://www.dell.com/us/business/p/poweredge-r720/pd) metadata servers containing 15K RPM SAS disks, providing metadata redundancy
+* 4x [Dell PowerEdge R620](http://www.dell.com/us/business/p/poweredge-r620/pd) file servers with 24GB RAM and [Broadcom 57800 2x10Gb DA/SFP+ network cards](http://accessories.euro.dell.com/sna/productdetail.aspx?c=uk&l=en&s=dhs&cs=ukdhs1&sku=540-11138)
+* 4x [Dell PowerVault MD3260](http://www.dell.com/support/Manuals/us/en/19/Product/powervault-md3260) SAS disk arrays each containing 60 3TB 7.2K RPM 6Gbps hot-plug SAS hard drives in 10-disk RAID5 configurations to provide fault tolerance to loss of single disks or an entire drawer of disks
 
 # System access
 
