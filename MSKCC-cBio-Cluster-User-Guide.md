@@ -13,36 +13,36 @@ There are 30 compute nodes in the cluster, each containing
 
 The compute nodes are provided by [Exxact Corp](http://exxactcorp.com/).  See [this link](http://exxactcorp.com/index.php/solution/solu_detail/73) for an image of the node chassis.
 
-# Storage subsystem
+## Storage subsystem
 
-## Storage overview
+### Storage overview
 Fast local filesystem storage for the cluster is provided by a [GPFS](http://www-03.ibm.com/systems/software/gpfs/) filesystem hosted on Dell servers.  This filesystem is intended for caching local datasets and production storage, rather than long-term data archival.  This storage is shared by all cBio groups, and quotas will be enforced after a friendly user period ends.
 
-## Home directories
+### Home directories
 
 Home directories are located in `/cbio/xxlab/home`, where `xxlab` denotes the laboratory designation (e.g. `grlab` or `jclab`).  Once the backup server is activated, home directories will be backed up via frequent snapshotted backups.  Limited backup space is available, so large project datasets that change frequently should not be stored here, or else your group will rapidly run out of backup space.  See "group project directories" below.
 
-## Group shared directories
+### Group shared directories
 
 Group shared directories are located in `/cbio/xxlab/share`, and are intended for storing software or datasets that are shared among the group.  This directory and its contents are made group-writeable by default.  This directory will also be backed up, but less frequently than home directories.
 
-## Group project directories
+### Group project directories
 
 Group project directories are located in `/cbio/xxlab/projects`, and are intended to host large active research projects that may be shared within the laboratory.  These directories will also be backed up, though less frequently than home directories.
 
-## Non-backup group storage
+### Non-backup group storage
 
 Groups also have non-backup group storage located in `/cbio/xxlab/nobackup` that can host large dataset mirrors that are not irreplaceable.  These directories will not be backed up.
 
-## Quotas
+### Quotas
 
 The total storage space accessible to all groups is limited.  Quotas are not currently enforced, but will be imposed as the disk starts to fill up.  The quotas will be posted here when this occurs.
 
-## Local node scratch space
+### Local node scratch space
 
 Each node has 3.3TB of scratch space accessible in `/scratch`.  Note that `/tmp` very limited in space, and only has a few GB free, so you should use `/scratch` as your temporary directory instead.  Node scratch directories are local only to the compute node, are never backed up, are shared amongst all groups, and are only RAID0 (striping) and therefore provide no guarantees of data persistence.
 
-## Snapshots/Backups
+### Snapshots/Backups
 
 1. An independent storage system (consisting of a MD3260 disk array connected to node04) stores rsync-based snapshots of the following directories:
   * /cbio/xxlab/home: taken every 2 hours, available at /cbio/xxlab/snap_home/<snapid>, excludes **/.sge, **/nobackup, **/tmp
@@ -58,11 +58,11 @@ Each node has 3.3TB of scratch space accessible in `/scratch`.  Note that `/tmp`
   * /cbio/galab/{home,share}: taken continuously, restores available at request from Gunnar Rätsch
   * /cbio/jxlab/{home,share}: taken continuously, restores available at request from Gunnar Rätsch
 
-## Archives
+### Archives
 
 Archives of finished projects and alike can be accessed at /cbio/xxlab/archives. In order to create a new archive, login to node04, go to /export/archives1/xxlab and move the archive data to this location. Archives are not necessarily snapshotted (hence, be careful!).
 
-## Architecture
+### Architecture
 
 The storage subsystem consists of
 * 2x [Dell PowerEdge R720](http://www.dell.com/us/business/p/poweredge-r720/pd) metadata servers containing 15K RPM SAS disks, providing metadata redundancy
