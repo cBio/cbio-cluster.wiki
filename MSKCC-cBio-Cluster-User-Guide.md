@@ -150,7 +150,8 @@ prepend-path     LD_LIBRARY_PATH /usr/local/cuda-5.5/lib:/opt/cuda-5.5/lib64
 # Running jobs on the cluster
 
 ## Batch queue system overview
-The batch queue system is still undergoing trials and tuning.  We currently use the [slurm](https://computing.llnl.gov/linux/slurm/) batch queue system (see below).
+The batch queue system now uses the [Torque](http://www.adaptivecomputing.com/products/open-source/torque/) resource manager with the [Moab](http://www.adaptivecomputing.com/products/hpc-products/moab-hpc-suite-enterprise-edition/) HPC suite from [Adaptive Computing](http://www.adaptivecomputing.com).
+The old [slurm](https://computing.llnl.gov/linux/slurm/) system is no longer in use.
 
 ## Submitting jobs to the batch queue system
 
@@ -159,88 +160,193 @@ Example single CPU job with 24-hour time limit:
 #!/bin/tcsh
 #  Batch script for single thread CPU job.
 #
-#SBATCH --job-name=jobname
-#SBATCH --time=12:00:00
-#SBATCH --partition=batch
-#SBATCH --nodes=1
-#SBATCH --ntasks-per-node=1
-#SBATCH --output=slurm-%j.stdout
-#SBATCH --error=slurm-%j.stderr
+# walltime : maximum wall clock time (hh:mm:ss)
+#PBS -l walltime=24:00:00
+#
+# join stdout and stderr
+#PBS -j oe
+#
+# spool output immediately
+#PBS -k oe
+#
+# specify queue
+#PBS -q batch
+#
+# nodes: number of nodes
+#   ppn: number of processes per node
+#PBS -l nodes=1:ppn=1
+#
+# export all my environment variables to the job
+#PBS -V
+#
+# job name (default = name of script file)
+#PBS -N myjob
+#
+# specify email for notifications
+#PBS -M username@email.com
+#
+# mail settings (one or more characters)
+# n: do not send mail
+# a: send mail if job is aborted
+# b: send mail when job begins execution
+# e: send mail when job terminates
+#PBS -m n
+#
+# filename for standard output (default = <job_name>.o<job_id>)
+# at end of job, it is in directory from which qsub was executed
+# remove extra ## from the line below if you want to name your own file
+##PBS -o myoutput
 
-progname
+# Change to working directory used for job submission
+cd $PBS_O_WORKDIR
+
+# Launch my program.
+./myprog
 ```
 
 Example 6-process MPI job with 12-hour time limit:
 ```tcsh
 #!/bin/tcsh
-#  Batch script for single thread CPU job.
+#  Batch script for 6-process MPI CPU job.
 #
-#SBATCH --job-name=jobname
-#SBATCH --time=12:00:00
-#SBATCH --partition=batch
-#SBATCH --nodes=1
-#SBATCH --ntasks-per-node=6
-#SBATCH --output=slurm-%j.stdout
-#SBATCH --error=slurm-%j.stderr
+# walltime : maximum wall clock time (hh:mm:ss)
+#PBS -l walltime=12:00:00
+#
+# join stdout and stderr
+#PBS -j oe
+#
+# spool output immediately
+#PBS -k oe
+#
+# specify queue
+#PBS -q batch
+#
+# nodes: number of nodes
+#   ppn: number of processes per node
+#PBS -l nodes=1:ppn=6
+#
+# export all my environment variables to the job
+#PBS -V
+#
+# job name (default = name of script file)
+#PBS -N myjob
+#
+# specify email for notifications
+#PBS -M username@email.com
+#
+# mail settings (one or more characters)
+# n: do not send mail
+# a: send mail if job is aborted
+# b: send mail when job begins execution
+# e: send mail when job terminates
+#PBS -m n
+#
+# filename for standard output (default = <job_name>.o<job_id>)
+# at end of job, it is in directory from which qsub was executed
+# remove extra ## from the line below if you want to name your own file
+##PBS -o myoutput
 
-mpirun -bootstrap slurm progname
+# Change to working directory used for job submission
+cd $PBS_O_WORKDIR
+
+# Launch MPI job.
+mpirun -rmk pbs progname
 ```
-where the `-bootstrap slurm` instructs the hydra `mpirun` version to take information about the number of processes to launch from the environment variables set by slurm.
+where the `-rmk pbs` instructs the hydra `mpirun` version to use the PBS resource manager kernel to take information about the number of processes to launch from PBS environment variables.
 
 ## Submitting GPU jobs to the batch queue system
 
-Example:
+Example running an MPI job across 4 GPUs:
 ```tcsh
 #!/bin/tcsh
 #  Batch script for MPI GPU job on the cbio cluster
 #  utilizing 4 GPUs, with one thread/GPU
 #
-#SBATCH --job-name=jobname
-#SBATCH --time=12:00:00
-#SBATCH --partition=gpu
-#SBATCH --nodes=1
-#SBATCH --ntasks-per-node=4
-#SBATCH --output=jobname-%j.stdout
-#SBATCH --error=jobname-%j.stderr
-#SBATCH --gres=gpu:4
+# walltime : maximum wall clock time (hh:mm:ss)
+#PBS -l walltime=12:00:00
+#
+# join stdout and stderr
+#PBS -j oe
+#
+# spool output immediately
+#PBS -k oe
+#
+# specify GPU queue
+#PBS -q gpu
+#
+# nodes: number of nodes
+#   ppn: number of processes per node
+#  gpus: number of gpus per node
+#  GPUs are in 'exclusive' mode by default, but 'shared' keyword sets them to shared mode.
+#PBS -l nodes=1:ppn=4:gpus=4:shared
+#
+# export all my environment variables to the job
+#PBS -V
+#
+# job name (default = name of script file)
+#PBS -N myjob
+#
+# specify email for notifications
+#PBS -M username@email.com
+#
+# mail settings (one or more characters)
+# n: do not send mail
+# a: send mail if job is aborted
+# b: send mail when job begins execution
+# e: send mail when job terminates
+#PBS -m n
+#
+# filename for standard output (default = <job_name>.o<job_id>)
+# at end of job, it is in directory from which qsub was executed
+# remove extra ## from the line below if you want to name your own file
+##PBS -o myoutput
 
-# This environment variable currently needs to be manually set to work around a slurm bug.
-SETENV CUDA_VISIBLE_DEVICES 0,1,2,3
+# Change to working directory used for job submission
+cd $PBS_O_WORKDIR
 
-mpirun -bootstrap slurm progname [arguments...]
+# Launch MPI job.
+mpirun -rmk pbs progname
 ```
 
-Using less than 4 GPUs requires CUDA_VISIBLE_DEVICES be set by hand for each GPU number due to a bug in how slurm currently numbers GPU devices.
+Using a single GPU is also easy, since the `CUDA_VISIBLE_DEVICES` environment variable will be set automatically so that the CUDA driver only allows access to a single GPU.
 
 ## Monitoring batch jobs
 
-### slurm job monitoring commands
+### Torque job monitoring commands
 
 `qstat` will print out information about what is running in the queue, and takes typical arguments such as `-u username`.
 
-`sinfo` will print useful information about the queue:
-```tcsh
-> sinfo
-PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
-batch*       up   infinite      3  down* gpu-1-[12-13,15]
-batch*       up   infinite      2  drain gpu-2-7,gpu-3-9
-batch*       up   infinite     24    mix gpu-1-[4-11,14,16-17],gpu-2-[4-6,8-17]
-active       up    2:00:00      3  down* gpu-1-[12-13,15]
-active       up    2:00:00      2  drain gpu-2-7,gpu-3-9
-active       up    2:00:00     24    mix gpu-1-[4-11,14,16-17],gpu-2-[4-6,8-17]
-gpu          up   infinite      3  down* gpu-1-[12-13,15]
-gpu          up   infinite      2  drain gpu-2-7,gpu-3-9
-gpu          up   infinite     24    mix gpu-1-[4-11,14,16-17],gpu-2-[4-6,8-17]
+Example:
 ```
-`sinfo -l` provides this information in a "long" form.
-
-`scontrol show node` will show information about the status and capabilities of all nodes.
+$ qstat
+Job ID                    Name             User            Time Use S Queue
+------------------------- ---------------- --------------- -------- - -----
+161110.mskcc-fe1           ...o_target-temp ask054          141:01:0 R gpu            
+161111.mskcc-fe1           ...o_target-temp ask054          140:46:4 R gpu            
+161112.mskcc-fe1           ...o_target-temp ask054          140:56:2 R gpu            
+189342.mskcc-fe1           ...ssembly_iso_3 ask054          70:28:15 R gpu            
+189344.mskcc-fe1           ...target-temp_2 ask054          70:24:51 R gpu            
+189345.mskcc-fe1           ...target-temp_2 ask054          70:14:16 R gpu            
+189346.mskcc-fe1           ...target-temp_2 ask054          70:07:30 R gpu            
+189348.mskcc-fe1           ...target-temp_2 ask054          68:28:11 R gpu            
+198319.mskcc-fe1           gpu              rcw             70:26:31 R batch          
+198320.mskcc-fe1           gpu              rcw             70:22:06 R batch          
+198664.mskcc-fe1           QLOGIN           lehmann         04:31:57 R batch          
+```
 
 ## Interactive jobs
 
-You can use `srun --pty -I --partition=active` to start interactive jobs.
+You can use `qsub -I` to start interactive jobs.
 
-Example: To start an interactive job with time limit of 1 hour, using up to 1GB of memory, requesting one GPU (GTX-Titan), and starting the `tcsh` shell: 
+Example: To start an interactive job with time limit of 1 hour, requesting one GPU in "shared" mode:
 ```
-srun --pty -I --mem=1000M --partition=active --gres=gpu:1 --constraint=gtxtitan tcsh
+qsub -I -l walltime=00:01:00 -l nodes=1:ppn=1:gpus=1:shared -q gpu
 ```
+
+To request a particular kind of GPU, you can specify either 'gtx680' or 'titan'.
+
+Example: To start an interactive job with time limit of 1 hour, requesting one GTX-680 GPU in "shared" mode:
+```
+qsub -I -l walltime=00:01:00 -l nodes=1:ppn=1:gpus=1:shared:gtx680 -q gpu
+```
+
