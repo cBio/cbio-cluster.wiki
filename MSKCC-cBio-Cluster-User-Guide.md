@@ -58,6 +58,10 @@ Each node has 3.3TB of scratch space accessible in `/scratch`.  Note that `/tmp`
   * /cbio/galab/{home,share}: taken continuously, available at request
   * /cbio/jxlab/{home,share}: taken continuously, available at request
 
+## Archive 
+
+Archives of finished projects and alike can be accessed at /cbio/xxlab/archives. In order to create a new archive, login to node04, go to /export/archives1/xxlab and move the archive data to this location. Archives are not necessarily snapshotted (hence, be careful!).
+
 ## Architecture
 
 The storage subsystem consists of
