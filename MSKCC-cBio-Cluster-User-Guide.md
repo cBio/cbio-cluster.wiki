@@ -54,7 +54,7 @@ Each node has 3.3TB of scratch space accessible in `/scratch`.  Note that `/tmp`
   * /cbio/grlab/{home,share}: taken continuously, available at request, excludes ~/tmp, ~/nobackup, *.bam, *.sam*, *.fastq*, *.fq*, core.*, .mozilla
   * /cbio/jclab/{home,share}: taken continuously, available at request, excludes ~/tmp, ~/nobackup
   * /cbio/cllab/{home,share}: taken continuously, available at request, excludes ~/tmp, ~/nobackup, *.bam, *.fastq*, *.sam*
-  * /cbio/cslab/{home,share}: taken continuously, available at request, excludes ~/tmp, ~/nobackup, *.bam, *.fastq*, *.sam*
+  * /cbio/cslab/{home,share}: taken continuously, available at request, excludes ~/tmp, ~/nobackup, \*.bam, \*.fastq\*, \*.sam\*
   * /cbio/galab/{home,share}: taken continuously, available at request
   * /cbio/jxlab/{home,share}: taken continuously, available at request
 
