@@ -50,6 +50,14 @@ Each node has 3.3TB of scratch space accessible in `/scratch`.  Note that `/tmp`
   * /cbio/xxlab/projects: taken every 12 hours, available at /cbio/xxlab/snap_projects/<snapid>, excludes **/.sge, **/TCGA*.bam, **/CCLE*.bam
   * /cbio/xxlab/nobackup: taken every 24 hours, available at /cbio/xxlab/snap_nobackup/<snapid>, excludes **/.sge, **/TCGA*.bam, **/CCLE*.bam (only continued as long there is sufficient backup space)
 
+2. The same disk array also stores a crashplan-based backup of the following directories:
+  * /cbio/grlab/{home,share}: taken continuously, available at request, excludes .mozilla, ~/tmp, ~/nobackup, *.bam, *.sam*, *.fastq*, *.fq*, core.*
+  * /cbio/jclab/{home,share}: taken continuously, available at request, excludes .mozilla, ~/tmp, ~/nobackup
+  * /cbio/cllab/{home,share}: taken continuously, available at request, excludes .mozilla, ~/tmp, ~/nobackup, *.bam, *.fastq*, *.sam*
+  * /cbio/cslab/{home,share}: taken continuously, available at request, excludes .mozilla, ~/tmp, ~/nobackup, *.bam, *.fastq*, *.sam*
+  * /cbio/galab/{home,share}: taken continuously, available at request
+  * /cbio/galab/{home,share}: taken continuously, available at request
+
 ## Architecture
 
 The storage subsystem consists of
