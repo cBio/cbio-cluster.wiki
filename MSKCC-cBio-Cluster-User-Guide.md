@@ -42,7 +42,7 @@ The total storage space accessible to all groups is limited.  Quotas are not cur
 
 Each node has 3.3TB of scratch space accessible in `/scratch`.  Note that `/tmp` very limited in space, and only has a few GB free, so you should use `/scratch` as your temporary directory instead.  Node scratch directories are local only to the compute node, are never backed up, are shared amongst all groups, and are only RAID0 (striping) and therefore provide no guarantees of data persistence.
 
-## Backups
+## Snapshots/Backups
 
 1. An independent storage system (consisting of a MD3260 disk array connected to node04) stores rsync-based snapshots of the following directories:
   * /cbio/xxlab/home: taken every 2 hours, available at /cbio/xxlab/snap_home/<snapid>, excludes **/.sge, **/nobackup, **/tmp
