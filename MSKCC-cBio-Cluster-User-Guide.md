@@ -51,12 +51,12 @@ Each node has 3.3TB of scratch space accessible in `/scratch`.  Note that `/tmp`
   * /cbio/xxlab/nobackup: taken every 24 hours, available at /cbio/xxlab/snap_nobackup/<snapid>, excludes **/.sge, **/TCGA\*.bam, **/CCLE\*.bam (only continued as long there is sufficient backup space)
 
 2. The same disk array also stores a crashplan-based backup of the following directories:
-  * /cbio/grlab/{home,share}: taken continuously, available at request, excludes ~/tmp, ~/nobackup, \*.bam, \*.sam\*, \*.fastq\*, \*.fq\*, core.\*, .mozilla
-  * /cbio/jclab/{home,share}: taken continuously, available at request, excludes ~/tmp, ~/nobackup
-  * /cbio/cllab/{home,share}: taken continuously, available at request, excludes ~/tmp, ~/nobackup, \*.bam, \*.fastq\*, \*.sam\*
-  * /cbio/cslab/{home,share}: taken continuously, available at request, excludes ~/tmp, ~/nobackup, \*.bam, \*.fastq\*, \*.sam\*
-  * /cbio/galab/{home,share}: taken continuously, available at request
-  * /cbio/jxlab/{home,share}: taken continuously, available at request
+  * /cbio/grlab/{home,share}: taken continuously, restores available at request from Gunnar Rätsch, excludes ~/tmp, ~/nobackup, \*.bam, \*.sam\*, \*.fastq\*, \*.fq\*, core.\*, .mozilla
+  * /cbio/jclab/{home,share}: taken continuously, restores available at request from Gunnar Rätsch, excludes ~/tmp, ~/nobackup
+  * /cbio/cllab/{home,share}: taken continuously, restores available at request from Gunnar Rätsch, excludes ~/tmp, ~/nobackup, \*.bam, \*.fastq\*, \*.sam\*
+  * /cbio/cslab/{home,share}: taken continuously, restores available at request from Gunnar Rätsch, excludes ~/tmp, ~/nobackup, \*.bam, \*.fastq\*, \*.sam\*
+  * /cbio/galab/{home,share}: taken continuously, restores available at request from Gunnar Rätsch
+  * /cbio/jxlab/{home,share}: taken continuously, restores available at request from Gunnar Rätsch
 
 ## Archives
 
