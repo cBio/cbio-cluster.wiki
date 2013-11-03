@@ -47,13 +47,13 @@ Each node has 3.3TB of scratch space accessible in `/scratch`.  Note that `/tmp`
 1. An independent storage system (consisting of a MD3260 disk array connected to node04) stores rsync-based snapshots of the following directories:
   * /cbio/xxlab/home: taken every 2 hours, available at /cbio/xxlab/snap_home/<snapid>, excludes **/.sge, **/nobackup, **/tmp
   * /cbio/xxlab/share: taken every 6 hours, available at /cbio/xxlab/snap_share/<snapid>, excludes **/.sge
-  * /cbio/xxlab/projects: taken every 12 hours, available at /cbio/xxlab/snap_projects/<snapid>, excludes **/.sge, **/TCGA*.bam, **/CCLE*.bam
-  * /cbio/xxlab/nobackup: taken every 24 hours, available at /cbio/xxlab/snap_nobackup/<snapid>, excludes **/.sge, **/TCGA*.bam, **/CCLE*.bam (only continued as long there is sufficient backup space)
+  * /cbio/xxlab/projects: taken every 12 hours, available at /cbio/xxlab/snap_projects/<snapid>, excludes **/.sge, **/TCGA\*.bam, **/CCLE\*.bam
+  * /cbio/xxlab/nobackup: taken every 24 hours, available at /cbio/xxlab/snap_nobackup/<snapid>, excludes **/.sge, **/TCGA\*.bam, **/CCLE\*.bam (only continued as long there is sufficient backup space)
 
 2. The same disk array also stores a crashplan-based backup of the following directories:
-  * /cbio/grlab/{home,share}: taken continuously, available at request, excludes ~/tmp, ~/nobackup, *.bam, *.sam*, *.fastq*, *.fq*, core.*, .mozilla
+  * /cbio/grlab/{home,share}: taken continuously, available at request, excludes ~/tmp, ~/nobackup, \*.bam, \*.sam\*, \*.fastq\*, \*.fq\*, core.\*, .mozilla
   * /cbio/jclab/{home,share}: taken continuously, available at request, excludes ~/tmp, ~/nobackup
-  * /cbio/cllab/{home,share}: taken continuously, available at request, excludes ~/tmp, ~/nobackup, *.bam, *.fastq*, *.sam*
+  * /cbio/cllab/{home,share}: taken continuously, available at request, excludes ~/tmp, ~/nobackup, \*.bam, \*.fastq\*, \*.sam\*
   * /cbio/cslab/{home,share}: taken continuously, available at request, excludes ~/tmp, ~/nobackup, \*.bam, \*.fastq\*, \*.sam\*
   * /cbio/galab/{home,share}: taken continuously, available at request
   * /cbio/jxlab/{home,share}: taken continuously, available at request
