@@ -145,6 +145,18 @@ prepend-path     LD_LIBRARY_PATH /usr/local/cuda-5.5/lib:/opt/cuda-5.5/lib64
 
 ## Requesting installation of additional software
 
+#Datasets and Repositories
+
+##PDB database in pdb format
+The PDB database is present at `/cbio/jclab/share` It can be retrieved using the following command:
+
+`rsync -rlpt -v -z --delete --port=33444 rsync.wwpdb.org::ftp_data/structures/divided/pdb/ <destdir>`
+
+For more information and options (such as other file formats), go to [this page on wwPDB](http://www.wwpdb.org/downloads.html)
+
+It was last retrieved on 7 Nov 2013.
+
+
 # Compiling code on the cluster
 
 # Running jobs on the cluster
@@ -349,4 +361,3 @@ Example: To start an interactive job with time limit of 1 hour, requesting one G
 ```
 qsub -I -l walltime=00:01:00 -l nodes=1:ppn=1:gpus=1:shared:gtx680 -q gpu
 ```
-
