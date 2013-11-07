@@ -148,7 +148,7 @@ prepend-path     LD_LIBRARY_PATH /usr/local/cuda-5.5/lib:/opt/cuda-5.5/lib64
 #Datasets and Repositories
 
 ##PDB database in pdb format
-The PDB database is present at `/cbio/jclab/share` It can be retrieved using the following command:
+The PDB database is present at `/cbio/jclab/share/pdb` It can be retrieved using the following command:
 
 `rsync -rlpt -v -z --delete --port=33444 rsync.wwpdb.org::ftp_data/structures/divided/pdb/ <destdir>`
 
