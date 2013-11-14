@@ -73,7 +73,7 @@ The storage subsystem consists of
 
 # System access
 
-## Obtaining access
+## Obtaining access (getting an account)
 
 Email Kadeem Ho Sang `<hosangk@mskcc.org>` with your full name, email address, mobile phone number (in case we have to contact you in emergencies during the "friendly user period"), UID/GID, and `ssh` public keys to obtain access.
 
