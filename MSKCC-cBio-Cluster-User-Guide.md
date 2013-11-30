@@ -164,7 +164,7 @@ It was last retrieved on 7 Nov 2013.
 ## Interactive (shell) jobs on the head node
 While the head node is available to run short, non-memory-intensive tasks (e.g. editor sessions, archival, compilation, etc.), longer-running jobs or jobs that require more resources should be run on the nodes through the batch queue system (either in batch or interactive mode)---see below.
 
-**Shell processes on the head node are currently restricted to 2 hours of runtime and 4GB of RAM.**
+**Shell processes on the head node are currently restricted to 10 hours of runtime and 4GB of RAM.**
 
 ## Batch queue system overview
 The batch queue system now uses the [Torque](http://www.adaptivecomputing.com/products/open-source/torque/) resource manager with the [Moab](http://www.adaptivecomputing.com/products/hpc-products/moab-hpc-suite-enterprise-edition/) HPC suite from [Adaptive Computing](http://www.adaptivecomputing.com).
