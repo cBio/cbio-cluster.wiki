@@ -350,6 +350,7 @@ Job ID                    Name             User            Time Use S Queue
 198320.mskcc-fe1           gpu              rcw             70:22:06 R batch          
 198664.mskcc-fe1           QLOGIN           lehmann         04:31:57 R batch          
 ```
+`qstat -a` prints in an alternative format, with additional info for each job such as node and task counts, and requested memory size.
 
 ## Interactive jobs
 
