@@ -106,6 +106,13 @@ ssh username@sd.cbio.mskcc.org
 
 ### Matlab
 
+Matlab R2013a is installed as a module.  To use it, use
+```tcsh
+module add matlab
+```
+There are a limited number of floating and node-locked licenses which may be requested as resources in the batch queue environment.
+**TODO: Document batch queue license requests for Matlab**
+
 ## Modules
 
 The cluster makes use of a `module` environment for managing software packages where it is important to provide users with several different versions.  The `module` environment makes it easy to configure your software versions quickly and conveniently.
