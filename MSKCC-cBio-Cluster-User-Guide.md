@@ -112,6 +112,19 @@ Matlab R2013a is installed as a module.  To use it, use
 ```tcsh
 module add matlab
 ```
+
+To get an interactive login for Matlab, you can do the following:
+```tcsh
+qsub -I -l nodes=1:ppn=4:matlab -l mem=40gb
+```
+
+(The attribute matlab in the call will make sure that you are scheduled on a node with an available license.)
+
+You will get an interactive shell. You can start matlab with:
+```tcsh
+/opt/matlab/R2013a/bin/matlab
+```
+
 There are a limited number of floating and node-locked licenses which may be requested as resources in the batch queue environment.
 **TODO: Document batch queue license requests for Matlab**
 
