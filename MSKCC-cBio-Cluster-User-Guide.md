@@ -380,12 +380,12 @@ You can use `qsub -I` to start interactive jobs.
 
 Example: To start an interactive job with time limit of 1 hour, requesting one GPU in "shared" mode:
 ```
-qsub -I -l walltime=00:01:00 -l nodes=1:ppn=1:gpus=1:shared -q gpu
+qsub -I -l walltime=01:00:00 -l nodes=1:ppn=1:gpus=1:shared -q gpu
 ```
 
 To request a particular kind of GPU, you can specify either 'gtx680' or 'titan'.
 
 Example: To start an interactive job with time limit of 1 hour, requesting one GTX-680 GPU in "shared" mode:
 ```
-qsub -I -l walltime=00:01:00 -l nodes=1:ppn=1:gpus=1:shared:gtx680 -q gpu
+qsub -I -l walltime=01:00:00 -l nodes=1:ppn=1:gpus=1:shared:gtx680 -q gpu
 ```
