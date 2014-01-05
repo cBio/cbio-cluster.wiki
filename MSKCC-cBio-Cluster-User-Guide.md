@@ -24,7 +24,7 @@ Fast local filesystem storage for the cluster is provided by a [GPFS](http://www
 
 Home directories are located in `/cbio/xxlab/home`, where `xxlab` denotes the laboratory designation (e.g. `grlab` or `jclab`).  Once the backup server is activated, home directories will be backed up via frequent snapshotted backups.  Limited backup space is available, so large project datasets that change frequently should not be stored here, or else your group will rapidly run out of backup space.  See "group project directories" below.  
 
-**Please keep only critical files in your home directory to ensure your home directory usage is << 1 TB; otherwise, you will break our frequent remote backups of user home directories.  You can check home directory space usage with `du -sh ~`.  Use "group project directories" for larger backed-up storage.**
+**Please keep only critical files in your home directory to ensure your home directory usage is below 100GB; otherwise, you will break our frequent remote backups of user home directories.  You can check home directory space usage with `du -sh ~`.  Use "group project directories" for larger backed-up storage---there is much more space available there.**
 
 ### Group shared directories
 
