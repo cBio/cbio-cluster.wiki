@@ -115,7 +115,7 @@ module add matlab
 
 To get an interactive login for Matlab, you can do the following:
 ```tcsh
-qsub -I -l nodes=1:ppn=4:matlab -l mem=40gb
+qsub -I -l nodes=1:ppn=4:matlab -l mem=40gb -q active
 ```
 
 (The attribute matlab in the call will make sure that you are scheduled on a node with an available license.)
