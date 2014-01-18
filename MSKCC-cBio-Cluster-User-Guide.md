@@ -124,6 +124,7 @@ To get an interactive login for Matlab, you can do the following:
 ```tcsh
 qsub -I -l nodes=1:ppn=4:matlab -l mem=40gb -q active
 ```
+Be **sure** to specify the `active` queue, or else your jobs will not start promptly.  The `active` queue should only be used for interactive jobs, and not for running batch jobs.  There is a default time limit of two hours on the active queue, though shorter time limits can be specified (e.g. `-l walltime=00:30:00` for a 30-minute time limit).
 
 (The attribute matlab in the call will make sure that you are scheduled on a node with an available license.)
 
