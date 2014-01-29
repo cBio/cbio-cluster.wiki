@@ -382,6 +382,12 @@ Job ID                    Name             User            Time Use S Queue
 ```
 `qstat -a` prints in an alternative format, with additional info for each job such as node and task counts, and requested memory size.
 
+### Displaying summary of completed jobs 
+
+`tracejob` utility reads the accounting data file and produces a summary of information about the finished job. Which includes `cpu-time`, `exec_hostname`, `owner-name`, `job-name`, `job-ID`, `Exit_status` and `resource requirements` as specified. 
+
+Usage: `tracejob -lsm <job_id>`
+
 ## Interactive jobs
 
 You can use `qsub -I` to start interactive jobs.
