@@ -386,7 +386,7 @@ Job ID                    Name             User            Time Use S Queue
 
 `tracejob` utility reads the accounting data file and produces a summary of information about the finished job. Which includes `cpu-time`, `exec_hostname`, `owner-name`, `job-name`, `job-ID`, `Exit_status` and `resource requirements` as specified. 
 
-Usage: `tracejob -lsm <job_id>`
+Usage: `tracejob -lsm <job_id>` 
 
 ## Interactive jobs
 
