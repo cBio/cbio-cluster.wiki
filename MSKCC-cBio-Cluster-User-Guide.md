@@ -382,7 +382,7 @@ Job ID                    Name             User            Time Use S Queue
 ```
 `qstat -a` prints in an alternative format, with additional info for each job such as node and task counts, and requested memory size.
 
-'showstart <job_id>' will give you an estimated starting time if the load is high. Keep in mind that the cluster runs on PST
+showstart <job_id> will give you an estimated starting time if the load is high. Keep in mind that the cluster runs on PST
 
 ### Displaying summary of completed jobs 
 
