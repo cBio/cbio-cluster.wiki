@@ -80,6 +80,10 @@ The storage subsystem consists of
 * 4x [Dell PowerEdge R620](http://www.dell.com/us/business/p/poweredge-r620/pd) file servers with 24GB RAM and [Broadcom 57800 2x10Gb DA/SFP+ network cards](http://accessories.euro.dell.com/sna/productdetail.aspx?c=uk&l=en&s=dhs&cs=ukdhs1&sku=540-11138)
 * 4x [Dell PowerVault MD3260](http://www.dell.com/support/Manuals/us/en/19/Product/powervault-md3260) SAS disk arrays each containing 60 3TB 7.2K RPM 6Gbps hot-plug SAS hard drives in 10-disk RAID5 configurations to provide fault tolerance to loss of single disks or an entire drawer of disks
 
+### What to do if there are problems with the storage subsystem
+
+Please email the ClusterGuys <bothguys@clusterguys.com> who maintain the storage subsystem, CCing John Chodera <choderaj@mskcc.org> and Gunnar Rätsch <raetsch@cbio.mskcc.org>.
+
 # System access
 
 ## Obtaining access (getting an account)
