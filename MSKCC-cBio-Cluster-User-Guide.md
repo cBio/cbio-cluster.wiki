@@ -317,6 +317,12 @@ where the `-rmk pbs` instructs the hydra `mpirun` version to use the PBS resourc
 
 ## Submitting multiple jobs via array submission
 
+Submit an array job with 10 tasks:
+
+```
+qsub -t 1-10 script.sh
+```
+
 ```
 #!/bin/sh
 # walltime : maximum wall clock time (hh:mm:ss)
