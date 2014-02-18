@@ -350,7 +350,7 @@ qsub -t 1-10 script.sh
 #PBS -N myjob
 #
 # specify email for notifications
-#PBS -M youremail@gmail.com
+#PBS -M ** Your email here ** 
 #
 # mail settings (one or more characters)
 # n: do not send mail
