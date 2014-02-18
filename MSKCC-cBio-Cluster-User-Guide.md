@@ -420,7 +420,7 @@ Example: To start an interactive job with time limit of 1 hour, requesting one G
 qsub -I -q active -l walltime=01:00:00 -l nodes=1:ppn=1:gpus=1:shared:gtx680 -q gpu
 ```
 
-## Batch queue issues, or what to do if you need help with the batch queue system
+## What to do if you have issues with the batch queue system
 
 For general batch queue issues, questions, or improvement suggestions, please create an issue on the GitHub issue tracker:
 
