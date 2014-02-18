@@ -84,7 +84,13 @@ The storage subsystem consists of
 
 ## Obtaining access (getting an account)
 
-Email Kadeem Ho Sang `<hosangk@mskcc.org>` with your full name, email address, mobile phone number (in case we have to contact you in emergencies during the "friendly user period"), UID/GID, and `ssh` public keys to obtain access.
+Email Kadeem Ho Sang `<hosangk@mskcc.org>` with an account creation request.  He will provide you with a link to a form to fill out.  The following details will be needed:
+* full name
+* sponsoring cBio laboratory
+* email address
+* mobile phone number (in case we have to contact you in emergencies)
+* BIC cluster UID/GID (if you have one already)
+* `ssh` public key
 
 Your `ssh` public key on *nix systems is generally found in your home directory under one of the following filenames:
 ```tcsh
@@ -108,6 +114,10 @@ You can `ssh` to `sd.cbio.mskcc.org` to log in:
 ```tcsh
 ssh username@sd.cbio.mskcc.org
 ```
+
+## What to do if you need help
+
+If you have issues with logging in, please email Christopher Irving <cirving@ucsd.edu> for help, CCing the ClusterGuys <bothguys@clusterguys.com>.  Note that Christopher handles account creation and issues, while the ClusterGuys only handle coordination with the "old" CGHub download cluster.
 
 # Globally-installed software
 
@@ -405,3 +415,11 @@ Example: To start an interactive job with time limit of 1 hour, requesting one G
 ```
 qsub -I -q active -l walltime=01:00:00 -l nodes=1:ppn=1:gpus=1:shared:gtx680 -q gpu
 ```
+
+## Batch queue issues, or what to do if you need help with the batch queue system
+
+For general batch queue issues, questions, or improvement suggestions, please create an issue on the GitHub issue tracker:
+
+https://github.com/cBio/cbio-cluster/issues
+
+If you have a question or urgent issue for the batch queue maintainer, Eva Hocks, please email her directly: Eva Hocks <hocks@sdsc.edu>
