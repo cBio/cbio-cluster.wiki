@@ -317,6 +317,7 @@ where the `-rmk pbs` instructs the hydra `mpirun` version to use the PBS resourc
 
 ## Submitting multiple jobs via array submission
 
+```
 #!/bin/sh
 # walltime : maximum wall clock time (hh:mm:ss)
 #PBS -l walltime=36:00:00
@@ -362,6 +363,7 @@ cd $PBS_O_WORKDIR
 
 # start spark workers
 /some_path_to_script/some_executable $PBS_ARRAYID
+```
 
 
 
