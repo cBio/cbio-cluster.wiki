@@ -119,7 +119,7 @@ You can `ssh` to `sd.cbio.mskcc.org` to log in:
 ssh username@sd.cbio.mskcc.org
 ```
 
-## What to do if you need help
+## What to do if you need help logging in
 
 If you have issues with logging in, please email Christopher Irving <cirving@ucsd.edu> for help, CCing the ClusterGuys <bothguys@clusterguys.com>.  Note that Christopher handles account creation and issues, while the ClusterGuys only handle coordination with the "old" CGHub download cluster.
 
