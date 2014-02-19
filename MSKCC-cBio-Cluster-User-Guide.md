@@ -487,3 +487,12 @@ For general batch queue issues, questions, or improvement suggestions, please cr
 https://github.com/cBio/cbio-cluster/issues
 
 If you have a question or urgent issue for the batch queue maintainer, Eva Hocks, please email her directly: Eva Hocks <hocks@sdsc.edu>
+
+## Ganglia
+
+There is a Ganglia system installed on the system. On Mac OS one can access ganglia via the web browser using these commands (hint: create an alias):
+
+```
+ssh -L 8081:localhost:80 sd.cbio.mskcc.org -f sleep 1000
+open http://localhost:8081/ganglia/
+```
