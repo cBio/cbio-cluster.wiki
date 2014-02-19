@@ -490,7 +490,7 @@ If you have a question or urgent issue for the batch queue maintainer, Eva Hocks
 
 ## Ganglia
 
-There is a Ganglia system installed on the system. On Mac OS one can access ganglia via the web browser using these commands (hint: create an alias):
+There is a Ganglia system installed on the system. On Mac OS one can access ganglia via the web browser using these commands (hint: create an alias; Linux: replace open with firefox or your favorite browser):
 
 ```
 ssh -L 8081:localhost:80 sd.cbio.mskcc.org -f sleep 1000
