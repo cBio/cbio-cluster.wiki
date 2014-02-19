@@ -53,6 +53,8 @@ For example for job 380886 it is:
 TMPDIR=/scratch/380886.mskcc-fe1.local
 ```
 
+**Important: If your application writes to `/tmp` instead of `/scratch`, it may fail when `/tmp` fills up.  Please do not use `/tmp`.**
+
 ### Snapshots/Backups
 
 1. An independent storage system (consisting of a MD3260 disk array connected to node04) stores rsync-based snapshots of the following directories:
