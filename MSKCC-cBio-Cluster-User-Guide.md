@@ -496,3 +496,18 @@ There is a Ganglia system installed on the system. On Mac OS one can access gang
 ssh -L 8081:localhost:80 sd.cbio.mskcc.org -f sleep 1000
 open http://localhost:8081/ganglia/
 ```
+
+# Emergency administration (Gunnar and John only)
+
+During non-business hours, Gunnar and John can make emergency interventions by running the following commands on the head node (`mskcc-ln1`):
+```
+* take nodes offline:                                    sudo /opt/torque/bin/pbsnodes -o NodeName
+* take nodes out of service and flag them for sysadmin   sudo /opt/torque/bin/pbsnodes -oN "text for investigation here"  NodeName
+* purge jobs from the queue                              sudo /opt/torque/bin/qdel -p JobID
+```
+The purge command will remove all accounting information for that job,
+tracejob will only show
+```
+      purging job 9999999.mskcc-fe1 without checking MOM
+```
+but no resources used at all.
