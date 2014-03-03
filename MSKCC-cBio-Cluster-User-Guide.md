@@ -373,8 +373,6 @@ cd $PBS_O_WORKDIR
 /some_path_to_script/some_executable $PBS_ARRAYID
 ```
 
-
-
 ## Submitting GPU jobs to the batch queue system
 
 Example running an MPI job across 4 GPUs:
@@ -479,6 +477,12 @@ Example: To start an interactive job with time limit of 1 hour, requesting one G
 ```
 qsub -I -q active -l walltime=01:00:00 -l nodes=1:ppn=1:gpus=1:shared:gtx680 -q gpu
 ```
+
+## Killing jobs
+
+Use `qdel <jobid>` to kill your batch job by job id.
+
+On heavily overloaded nodes, this may take up to half an hour to actually kill and purge the job.
 
 ## What to do if you have issues with the batch queue system
 
