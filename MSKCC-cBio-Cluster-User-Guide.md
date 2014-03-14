@@ -107,7 +107,7 @@ If you do not have such a file, generate an ssh public key:
 ```tcsh
 ssh-keygen -t dsa -N ''
 ```
-and follow the prompts.
+and follow the prompts. Be aware the -N argument is creating the key without a passphrase. Consult the ssh-keygen and ssh manpages for adding a passphrase and using it during login. 
 
 ## Passwords
 
