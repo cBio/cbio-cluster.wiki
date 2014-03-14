@@ -105,7 +105,7 @@ Your `ssh` public key on *nix systems is generally found in your home directory 
 ```
 If you do not have such a file, generate an ssh public key:
 ```tcsh
-ssh-keygen -t dsa
+ssh-keygen -t dsa -N ''
 ```
 and follow the prompts.
 
@@ -123,7 +123,7 @@ ssh username@sd.cbio.mskcc.org
 
 ## What to do if you need help logging in
 
-If you have issues with logging in, please email Christopher Irving <cirving@ucsd.edu> for help, CCing the ClusterGuys <bothguys@clusterguys.com>.  Note that Christopher handles account creation and issues, while the ClusterGuys only handle coordination with the "old" CGHub download cluster.
+If you have issues with logging in, please email the ClusterGuys <bothguys@clusterguys.com>.
 
 # Globally-installed software
 
