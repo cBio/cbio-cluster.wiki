@@ -34,6 +34,8 @@ Group shared directories are located in `/cbio/xxlab/share`, and are intended fo
 
 Group project directories are located in `/cbio/xxlab/projects`, and are intended to host large active research projects that may be shared within the laboratory.  These directories will also be backed up, though less frequently than home directories.
 
+MSK collaborators should use `/cbio/xxlab/projects/collab/` to create project directories in. 
+
 ### Non-backup group storage
 
 Groups also have non-backup group storage located in `/cbio/xxlab/nobackup` that can host large dataset mirrors that are not irreplaceable.  These directories will not be backed up.
