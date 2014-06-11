@@ -470,16 +470,21 @@ Usage: `tracejob -lsm <job_id>`
 
 You can use `qsub -I -q active` to start interactive jobs. The option `-q active` specifies a job on the interactive queue rather than the batch queue.
 
+Example: To start an interactive job on one core with time limit of 1 hour:
+```
+qsub -I -q active -l walltime=01:00:00 -l nodes=1:ppn=1
+```
+
 Example: To start an interactive job with time limit of 1 hour, requesting one GPU in "shared" mode:
 ```
-qsub -I -q active -l walltime=01:00:00 -l nodes=1:ppn=1:gpus=1:shared -q gpu
+qsub -I -q active -l walltime=01:00:00 -l nodes=1:ppn=1:gpus=1:shared
 ```
 
 To request a particular kind of GPU, you can specify either 'gtx680' or 'gtxtitan'.
 
 Example: To start an interactive job with time limit of 1 hour, requesting one GTX-680 GPU in "shared" mode:
 ```
-qsub -I -q active -l walltime=01:00:00 -l nodes=1:ppn=1:gpus=1:shared:gtx680 -q gpu
+qsub -I -q active -l walltime=01:00:00 -l nodes=1:ppn=1:gpus=1:shared:gtx680
 ```
 
 ## Killing jobs
