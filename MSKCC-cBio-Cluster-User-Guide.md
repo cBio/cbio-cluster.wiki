@@ -86,7 +86,9 @@ The storage subsystem consists of
 
 ### What to do if there are problems with the storage subsystem
 
-Please email the ClusterGuys <bothguys@clusterguys.com> who maintain the storage subsystem, CCing John Chodera <choderaj@mskcc.org> and Gunnar Rätsch <raetsch@cbio.mskcc.org>.
+Please raise an issue in the [GitHub issue tracker](https://github.com/cBio/cbio-cluster/issues) describing the issue.
+
+If there is no response, email the ClusterGuys <bothguys@clusterguys.com> who maintain the storage subsystem, CCing John Chodera <choderaj@mskcc.org> and Gunnar Rätsch <raetsch@cbio.mskcc.org>.
 
 # System access
 
@@ -498,8 +500,6 @@ On heavily overloaded nodes, this may take up to half an hour to actually kill a
 For general batch queue issues, questions, or improvement suggestions, please create an issue on the GitHub issue tracker:
 
 https://github.com/cBio/cbio-cluster/issues
-
-If you have a question or urgent issue for the batch queue maintainer, Eva Hocks, please email her directly: Eva Hocks <hocks@sdsc.edu>
 
 ## Ganglia
 
