@@ -4,6 +4,10 @@
 
 The cBio cluster consists of 30 Exxact dual-socket E5-2665 2.4GHz nodes (32 hyperthreads/node) with 256GB of memory.  Each node is configured with 4x NVIDIA GTX-680 [20 nodes] or 4x GTX-Titan [10 nodes] GPUs.
 
+## Getting help
+
+If you are having problems, please raise an issue in the [GitHub issue tracker](https://github.com/cBio/cbio-cluster/issues) describing the issue.  You can also search closed issues to see if someone else has already had a similar problem.
+
 ## System configuration
 
 There are 30 compute nodes in the cluster, each containing
