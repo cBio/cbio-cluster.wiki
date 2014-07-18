@@ -1,6 +1,6 @@
 # Overview
 
-**sd.cbio.mskcc.org**
+**hpc.cbio.mskcc.org**
 
 The cBio cluster consists of 30 Exxact dual-socket E5-2665 2.4GHz nodes (32 hyperthreads/node) with 256GB of memory.  Each node is configured with 4x NVIDIA GTX-680 [20 nodes] or 4x GTX-Titan [10 nodes] GPUs.
 
@@ -123,10 +123,10 @@ Password-based login is not currently supported.  Login via activation of truste
 
 ## Logging in
 
-You can `ssh` to `sd.cbio.mskcc.org` to log in:
+You can `ssh` to `hpc.cbio.mskcc.org` to log in:
 
 ```tcsh
-ssh username@sd.cbio.mskcc.org
+ssh username@hpc.cbio.mskcc.org
 ```
 
 ## What to do if you need help logging in
@@ -510,7 +510,7 @@ https://github.com/cBio/cbio-cluster/issues
 There is a Ganglia system installed on the system. On Mac OS one can access ganglia via the web browser using these commands (hint: create an alias; Linux: replace open with firefox or your favorite browser):
 
 ```
-ssh -L 8081:localhost:80 sd.cbio.mskcc.org -f sleep 1000
+ssh -L 8081:localhost:80 hpc.cbio.mskcc.org -f sleep 1000
 open http://localhost:8081/ganglia/
 ```
 
