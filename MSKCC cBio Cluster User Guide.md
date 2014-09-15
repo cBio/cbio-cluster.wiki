@@ -438,6 +438,10 @@ ssh -L 8081:localhost:80 140.163.0.215 -f sleep 1000
 open http://localhost:8081/ganglia/
 ```
 
+## Further useful commands
+
+[Useful Torque and Moab commands for managing and monitoring batch jobs](https://github.com/cBio/cbio-cluster/wiki/Useful-torque-and-moab-commands-for-managing-batch-jobs)
+
 # Globally-installed software
 
 ## Installed software packages
