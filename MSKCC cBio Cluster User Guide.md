@@ -1,6 +1,16 @@
+### Table of Contents
+
+* [Overview](https://github.com/cBio/cbio-cluster/wiki/MSKCC-cBio-Cluster-User-Guide#overview)
+* [System access](https://github.com/cBio/cbio-cluster/wiki/MSKCC-cBio-Cluster-User-Guide#system-access)
+* [Storage](https://github.com/cBio/cbio-cluster/wiki/MSKCC-cBio-Cluster-User-Guide#storage)
+* [Running jobs](https://github.com/cBio/cbio-cluster/wiki/MSKCC-cBio-Cluster-User-Guide#running-jobs)
+* [Managing jobs](https://github.com/cBio/cbio-cluster/wiki/MSKCC-cBio-Cluster-User-Guide#managing-jobs)
+* [Globally-installed software](https://github.com/cBio/cbio-cluster/wiki/MSKCC-cBio-Cluster-User-Guide#globally-installed-software)
+* [Datasets and repositories](https://github.com/cBio/cbio-cluster/wiki/MSKCC-cBio-Cluster-User-Guide#datasets-and-repositories)
+
 # Overview
 
-**New cluster head node IP address: hal.cbio.mskcc.org**
+**New cluster head node DNS name: hal.cbio.mskcc.org**
 
 The cBio cluster consists of 30 Exxact dual-socket E5-2665 2.4GHz nodes (32 hyperthreads/node) with 256GB of memory.  Each node is configured with 4x NVIDIA GTX-680 [20 nodes] or 4x GTX-Titan [10 nodes] GPUs.
 
@@ -93,12 +103,6 @@ The storage subsystem consists of
 * 2x [Dell PowerEdge R720](http://www.dell.com/us/business/p/poweredge-r720/pd) metadata servers containing 15K RPM SAS disks, providing metadata redundancy
 * 4x [Dell PowerEdge R620](http://www.dell.com/us/business/p/poweredge-r620/pd) file servers with 24GB RAM and [Broadcom 57800 2x10Gb DA/SFP+ network cards](http://accessories.euro.dell.com/sna/productdetail.aspx?c=uk&l=en&s=dhs&cs=ukdhs1&sku=540-11138)
 * 4x [Dell PowerVault MD3260](http://www.dell.com/support/Manuals/us/en/19/Product/powervault-md3260) SAS disk arrays each containing 60 3TB 7.2K RPM 6Gbps hot-plug SAS hard drives in 10-disk RAID5 configurations to provide fault tolerance to loss of single disks or an entire drawer of disks
-
-## What to do if there are problems with the storage subsystem
-
-Please raise an issue in the [GitHub issue tracker](https://github.com/cBio/cbio-cluster/issues) describing the issue.
-
-If there is no response, email the ClusterGuys <bothguys@clusterguys.com> who maintain the storage subsystem, CCing John Chodera <choderaj@mskcc.org> and Gunnar Rätsch <raetsch@cbio.mskcc.org>.
 
 # System access
 
@@ -255,10 +259,10 @@ where the `-rmk pbs` instructs the hydra `mpirun` version to use the PBS resourc
 
 ## Submitting multiple jobs via array submission
 
-Submit an array job with 10 tasks:
+Submit an array job with 80 tasks, with 10 active at a time:
 
 ```
-qsub -t 1-10 script.sh
+qsub -t 1-80%10 script.sh
 ```
 
 ```
@@ -510,9 +514,6 @@ The PDB database is present at `/cbio/jclab/share/pdb` It can be retrieved using
 For more information and options (such as other file formats), go to [this page on wwPDB](http://www.wwpdb.org/downloads.html)
 
 It was last retrieved on 7 Nov 2013.
-
-
-# Compiling code on the cluster
 
 # Emergency administration (Gunnar and John only)
 
