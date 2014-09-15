@@ -12,6 +12,8 @@ The cBio cluster consists of 30 Exxact dual-socket E5-2665 2.4GHz nodes (32 hype
 
 If you are having problems, please raise an issue in the [GitHub issue tracker](https://github.com/cBio/cbio-cluster/issues) describing the issue.  You can also search closed issues to see if someone else has already had a similar problem.
 
+Note that GitHub issues will be viewable by all users of the cluster. For security-sensitive queries, please email `hal-help@cbio.mskcc.org` - this address is directed only to the cluster admins.
+
 ## System configuration
 
 There are 30 compute nodes in the cluster, each containing
@@ -23,36 +25,36 @@ There are 30 compute nodes in the cluster, each containing
 
 The compute nodes are provided by [Exxact Corp](http://exxactcorp.com/).  See [this link](http://exxactcorp.com/index.php/solution/solu_detail/73) for an image of the node chassis.
 
-## Storage subsystem
+# Storage
 
-### Storage overview
+## Storage overview
 Fast local filesystem storage for the cluster is provided by a [GPFS](http://www-03.ibm.com/systems/software/gpfs/) filesystem hosted on Dell servers.  This filesystem is intended for caching local datasets and production storage, rather than long-term data archival.  This storage is shared by all cBio groups, and quotas will be enforced after a friendly user period ends.
 
-### Home directories
+## Home directories
 
 Home directories are located in `/cbio/xxlab/home`, where `xxlab` denotes the laboratory designation (e.g. `grlab` or `jclab`).  Once the backup server is activated, home directories will be backed up via frequent snapshotted backups.  Limited backup space is available, so large project datasets that change frequently should not be stored here, or else your group will rapidly run out of backup space.  See "group project directories" below.  
 
 **Please keep only critical files in your home directory to ensure your home directory usage is below 100GB; otherwise, you will break our frequent remote backups of user home directories.  You can check home directory space usage with `du -sh ~`.  Use "group project directories" for larger backed-up storage---there is much more space available there.**
 
-### Group shared directories
+## Group shared directories
 
 Group shared directories are located in `/cbio/xxlab/share`, and are intended for storing software or datasets that are shared among the group.  This directory and its contents are made group-writeable by default.  This directory will also be backed up, but less frequently than home directories.
 
-### Group project directories
+## Group project directories
 
 Group project directories are located in `/cbio/xxlab/projects`, and are intended to host large active research projects that may be shared within the laboratory.  These directories will also be backed up, though less frequently than home directories.
 
 MSK collaborators should use `/cbio/xxlab/projects/collab/` to create project directories in. 
 
-### Non-backup group storage
+## Non-backup group storage
 
 Groups also have non-backup group storage located in `/cbio/xxlab/nobackup` that can host large dataset mirrors that are not irreplaceable.  These directories will not be backed up.
 
-### Quotas
+## Quotas
 
 The total storage space accessible to all groups is limited.  Quotas are not currently enforced, but will be imposed as the disk starts to fill up.  The quotas will be posted here when this occurs.
 
-### Local node scratch space
+## Local node scratch space
 
 Each node has 3.3TB of scratch space accessible in `/scratch`.  Note that `/tmp` very limited in space, and only has a few GB free, so you should use `/scratch` as your temporary directory instead.  Node scratch directories are local only to the compute node, are never backed up, are shared amongst all groups, and are only RAID0 (striping) and therefore provide no guarantees of data persistence.
 
@@ -65,7 +67,7 @@ TMPDIR=/scratch/380886.mskcc-fe1.local
 
 **Important: If your application writes to `/tmp` instead of `/scratch`, it may fail when `/tmp` fills up.  Please do not use `/tmp`.**
 
-### Snapshots/Backups
+## Snapshots/Backups
 
 1. An independent storage system (consisting of a MD3260 disk array connected to node04) stores rsync-based snapshots of the following directories:
   * /cbio/xxlab/home: taken every 2 hours, available at /cbio/xxlab/snap_home/<snapid>, excludes **/.sge, **/nobackup, **/tmp
@@ -81,18 +83,18 @@ TMPDIR=/scratch/380886.mskcc-fe1.local
   * /cbio/galab/{home,share}: taken continuously, restores available at request from Gunnar Rätsch
   * /cbio/jxlab/{home,share}: taken continuously, restores available at request from Gunnar Rätsch
 
-### Archives
+## Archives
 
 Archives of finished projects and alike can be accessed at /cbio/xxlab/archives. In order to create a new archive, login to node04, go to /export/archives1/xxlab and move the archive data to this location. Archives are not necessarily snapshotted (hence, be careful!).
 
-### Architecture
+## Architecture
 
 The storage subsystem consists of
 * 2x [Dell PowerEdge R720](http://www.dell.com/us/business/p/poweredge-r720/pd) metadata servers containing 15K RPM SAS disks, providing metadata redundancy
 * 4x [Dell PowerEdge R620](http://www.dell.com/us/business/p/poweredge-r620/pd) file servers with 24GB RAM and [Broadcom 57800 2x10Gb DA/SFP+ network cards](http://accessories.euro.dell.com/sna/productdetail.aspx?c=uk&l=en&s=dhs&cs=ukdhs1&sku=540-11138)
 * 4x [Dell PowerVault MD3260](http://www.dell.com/support/Manuals/us/en/19/Product/powervault-md3260) SAS disk arrays each containing 60 3TB 7.2K RPM 6Gbps hot-plug SAS hard drives in 10-disk RAID5 configurations to provide fault tolerance to loss of single disks or an entire drawer of disks
 
-### What to do if there are problems with the storage subsystem
+## What to do if there are problems with the storage subsystem
 
 Please raise an issue in the [GitHub issue tracker](https://github.com/cBio/cbio-cluster/issues) describing the issue.
 
@@ -137,87 +139,7 @@ ssh username@140.163.0.215
 
 If you have issues with logging in, please email the ClusterGuys <bothguys@clusterguys.com>.
 
-# Globally-installed software
-
-## Installed software packages
-
-### Matlab
-
-Matlab R2013a is installed as a module.  To use it, use
-```tcsh
-module add matlab
-```
-
-To get an interactive login for Matlab, you can do the following:
-```tcsh
-qsub -I -l nodes=1:ppn=4:matlab -l mem=40gb -q active
-```
-Be **sure** to specify the `active` queue, or else your jobs will not start promptly.  The `active` queue should only be used for interactive jobs, and not for running batch jobs.  There is a default time limit of two hours on the active queue, though shorter time limits can be specified (e.g. `-l walltime=00:30:00` for a 30-minute time limit).
-
-(The attribute matlab in the call will make sure that you are scheduled on a node with an available license.)
-
-You will get an interactive shell. You can start matlab with:
-```tcsh
-/opt/matlab/R2013a/bin/matlab
-```
-
-There are a limited number of floating and node-locked licenses which may be requested as resources in the batch queue environment.
-**TODO: Document batch queue license requests for Matlab**
-
-## Modules
-
-The cluster makes use of a `module` environment for managing software packages where it is important to provide users with several different versions.  The `module` environment makes it easy to configure your software versions quickly and conveniently.
-
-To see the various options available, type
-```tcsh
-> module
-```
-To list currently loaded modules and versions:
-```tcsh
-> module list
-Currently Loaded Modulefiles:
-  1) gcc/4.8.1        2) mpich2_eth/1.5   3) cuda/5.5         4) cmake/2.8.10.2
-```
-To list all available modules that can be loaded:
-```tcsh
-> module avail
-```
-To add a new module, use `module add`:
-```tcsh
-> module add cuda/5.5
-```
-The number that comes after the module name followed by a slash is the version number of the software.
-More information about available modules can be obtained with the `module show` command:
-```tcsh
-> module show cuda/5.5
--------------------------------------------------------------------
-/etc/modulefiles/cuda/5.5:
-
-module-whatis    cuda 
-module-whatis    Version: 5.5 beta 
-module-whatis    Description: cuda toolkit 
-prepend-path     PATH /usr/local/cuda-5.5/bin 
-prepend-path     LD_LIBRARY_PATH /usr/local/cuda-5.5/lib:/opt/cuda-5.5/lib64 
--------------------------------------------------------------------
-```
-
-## Requesting installation of additional software
-
-#Datasets and Repositories
-
-##PDB database in pdb format
-The PDB database is present at `/cbio/jclab/share/pdb` It can be retrieved using the following command:
-
-`rsync -rlpt -v -z --delete --port=33444 rsync.wwpdb.org::ftp_data/structures/divided/pdb/ <destdir>`
-
-For more information and options (such as other file formats), go to [this page on wwPDB](http://www.wwpdb.org/downloads.html)
-
-It was last retrieved on 7 Nov 2013.
-
-
-# Compiling code on the cluster
-
-# Running jobs on the cluster
+# Running jobs
 
 ## Interactive (shell) jobs on the head node
 While the head node is available to run short, non-memory-intensive tasks (e.g. editor sessions, archival, compilation, etc.), longer-running jobs or jobs that require more resources should be run on the nodes through the batch queue system (either in batch or interactive mode)---see below.
@@ -443,9 +365,9 @@ mpirun -rmk pbs progname
 
 Using a single GPU is also easy, since the `CUDA_VISIBLE_DEVICES` environment variable will be set automatically so that the CUDA driver only allows access to a single GPU.
 
-## Monitoring batch jobs
+# Managing jobs
 
-### Torque job monitoring commands
+## Torque job monitoring commands
 
 `qstat` will print out information about what is running in the queue, and takes typical arguments such as `-u username`.
 
@@ -470,7 +392,7 @@ Job ID                    Name             User            Time Use S Queue
 
 `showstart <job_id>` will give you an estimated starting time if the load is high. Keep in mind that the cluster runs on PST
 
-### Displaying summary of completed jobs 
+## Displaying summary of completed jobs 
 
 `tracejob` utility reads the accounting data file and produces a summary of information about the finished job. Which includes `cpu-time`, `exec_hostname`, `owner-name`, `job-name`, `job-ID`, `Exit_status` and `resource requirements` as specified. 
 
@@ -503,12 +425,6 @@ Use `qdel <jobid>` to kill your batch job by job id.
 
 On heavily overloaded nodes, this may take up to half an hour to actually kill and purge the job.
 
-## What to do if you have issues with the batch queue system
-
-For general batch queue issues, questions, or improvement suggestions, please create an issue on the GitHub issue tracker:
-
-https://github.com/cBio/cbio-cluster/issues
-
 ## Ganglia
 
 There is a Ganglia system installed on the system. On Mac OS one can access ganglia via the web browser using these commands (hint: create an alias; Linux: replace open with firefox or your favorite browser):
@@ -517,6 +433,86 @@ There is a Ganglia system installed on the system. On Mac OS one can access gang
 ssh -L 8081:localhost:80 140.163.0.215 -f sleep 1000
 open http://localhost:8081/ganglia/
 ```
+
+# Globally-installed software
+
+## Installed software packages
+
+### Matlab
+
+Matlab R2013a is installed as a module.  To use it, use
+```tcsh
+module add matlab
+```
+
+To get an interactive login for Matlab, you can do the following:
+```tcsh
+qsub -I -l nodes=1:ppn=4:matlab -l mem=40gb -q active
+```
+Be **sure** to specify the `active` queue, or else your jobs will not start promptly.  The `active` queue should only be used for interactive jobs, and not for running batch jobs.  There is a default time limit of two hours on the active queue, though shorter time limits can be specified (e.g. `-l walltime=00:30:00` for a 30-minute time limit).
+
+(The attribute matlab in the call will make sure that you are scheduled on a node with an available license.)
+
+You will get an interactive shell. You can start matlab with:
+```tcsh
+/opt/matlab/R2013a/bin/matlab
+```
+
+There are a limited number of floating and node-locked licenses which may be requested as resources in the batch queue environment.
+**TODO: Document batch queue license requests for Matlab**
+
+## Modules
+
+The cluster makes use of a `module` environment for managing software packages where it is important to provide users with several different versions.  The `module` environment makes it easy to configure your software versions quickly and conveniently.
+
+To see the various options available, type
+```tcsh
+> module
+```
+To list currently loaded modules and versions:
+```tcsh
+> module list
+Currently Loaded Modulefiles:
+  1) gcc/4.8.1        2) mpich2_eth/1.5   3) cuda/5.5         4) cmake/2.8.10.2
+```
+To list all available modules that can be loaded:
+```tcsh
+> module avail
+```
+To add a new module, use `module add`:
+```tcsh
+> module add cuda/5.5
+```
+The number that comes after the module name followed by a slash is the version number of the software.
+More information about available modules can be obtained with the `module show` command:
+```tcsh
+> module show cuda/5.5
+-------------------------------------------------------------------
+/etc/modulefiles/cuda/5.5:
+
+module-whatis    cuda 
+module-whatis    Version: 5.5 beta 
+module-whatis    Description: cuda toolkit 
+prepend-path     PATH /usr/local/cuda-5.5/bin 
+prepend-path     LD_LIBRARY_PATH /usr/local/cuda-5.5/lib:/opt/cuda-5.5/lib64 
+-------------------------------------------------------------------
+```
+
+## Requesting installation of additional software
+
+#Datasets and Repositories
+
+##PDB database in pdb format
+The PDB database is present at `/cbio/jclab/share/pdb` It can be retrieved using the following command:
+
+`rsync -rlpt -v -z --delete --port=33444 rsync.wwpdb.org::ftp_data/structures/divided/pdb/ <destdir>`
+
+For more information and options (such as other file formats), go to [this page on wwPDB](http://www.wwpdb.org/downloads.html)
+
+It was last retrieved on 7 Nov 2013.
+
+
+# Compiling code on the cluster
 
 # Emergency administration (Gunnar and John only)
 
