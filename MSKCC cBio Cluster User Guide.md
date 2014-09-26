@@ -369,6 +369,20 @@ mpirun -rmk pbs progname
 
 Using a single GPU is also easy, since the `CUDA_VISIBLE_DEVICES` environment variable will be set automatically so that the CUDA driver only allows access to a single GPU.
 
+## Submitting jobs with dependencies
+
+Sometimes it is necessary to specify dependencies on the order in which jobs must be run. For example, if there are two tasks, job_A and job_B, and job B must only be executed after job A is completed, this can be achieved by specifying a job dependency. To do so, keep track of the job IDs and pass these to qsub:
+
+```bash
+#submit job_A, keep track of its ID so you can add a dependency
+job_A_ID=`qsub job_A.sh`;
+
+#submit job_B, specifying that it should only be executed after job_A is completed
+qsub -W depend=after:${job_A_ID} job_B.sh
+```
+
+Descriptions of other dependencies that can be specified are available from the 'qsub -W' man page.
+
 # Managing jobs
 
 ## Torque job monitoring commands
