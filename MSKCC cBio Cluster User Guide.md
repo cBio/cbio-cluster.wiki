@@ -451,6 +451,9 @@ There is a Ganglia system installed on the system. On Mac OS one can access gang
 ssh -L 8081:localhost:80 140.163.0.215 -f sleep 1000
 open http://localhost:8081/ganglia/
 ```
+If you are located on the MSKCC network ranges, the same data is available at
+
+http://hal.cbio.mskcc.org/ganglia/
 
 ## Further useful commands
 
