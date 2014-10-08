@@ -369,6 +369,8 @@ mpirun -rmk pbs progname
 
 Using a single GPU is also easy, since the `CUDA_VISIBLE_DEVICES` environment variable will be set automatically so that the CUDA driver only allows access to a single GPU.
 
+**NOTE: The wallclock limit for the `gpu` queue is 72 hours (`72:00:00`)**
+
 ## Submitting jobs with dependencies
 
 Sometimes it is necessary to specify dependencies on the order in which jobs must be run. For example, if there are two tasks, job_A and job_B, and job B must only be executed after job A is completed, this can be achieved by specifying a job dependency. To do so, keep track of the job IDs and pass these to qsub:
