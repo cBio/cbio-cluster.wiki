@@ -315,6 +315,81 @@ cd $PBS_O_WORKDIR
 
 ## Submitting GPU jobs to the batch queue system
 
+**NOTE: The wallclock limit for the `gpu` queue is 72 hours (`72:00:00`)**
+
+### Single GPU jobs
+
+Using a single GPU is easy, since the `CUDA_VISIBLE_DEVICES` environment variable will be set automatically so that the CUDA driver only allows access to a single GPU.
+
+```tcsh
+#!/bin/tcsh
+#  Batch script for MPI GPU job on the cbio cluster
+#  utilizing 4 GPUs, with one thread/GPU
+#
+# walltime : maximum wall clock time (hh:mm:ss)
+#PBS -l walltime=12:00:00
+#
+# join stdout and stderr
+#PBS -j oe
+#
+# spool output immediately
+#PBS -k oe
+#
+# specify GPU queue
+#PBS -q gpu
+#
+# nodes: number of nodes
+#   ppn: number of processes per node
+#  gpus: number of gpus per node
+#  GPUs are in 'exclusive' mode by default, but 'shared' keyword sets them to shared mode.
+#PBS -l nodes=1:ppn=1:gpus=1:shared
+#
+# export all my environment variables to the job
+#PBS -V
+#
+# job name (default = name of script file)
+#PBS -N myjob
+#
+# specify email for notifications
+#PBS -M username@email.com
+#
+# mail settings (one or more characters)
+# n: do not send mail
+# a: send mail if job is aborted
+# b: send mail when job begins execution
+# e: send mail when job terminates
+#PBS -m n
+#
+# filename for standard output (default = <job_name>.o<job_id>)
+# at end of job, it is in directory from which qsub was executed
+# remove extra ## from the line below if you want to name your own file
+##PBS -o myoutput
+
+# Change to working directory used for job submission
+cd $PBS_O_WORKDIR
+
+# Launch GPU job.
+./myjob
+```
+
+If you need to manually control `CUDA_VISIBLE_DEVICES`, create a file in your home directory:
+```
+touch $HOME/.dontsetcudavisibledevices
+```
+This will turn off the automatic setting of `CUDA_VISIBLE_DEVICES`. You will need to set this environment variable manually if you use a single GPU, using:
+```
+export CUDA_VISIBLE_DEVICES=`cat $PBS_GPUFILE | awk -F"-gpu" '{ printf A$2;A=","}'`
+```
+
+### Submitting multi-GPU MPI jobs
+
+Since the GPUs available on different nodes may differ, you will need to manually control `CUDA_VISIBLE_DEVICES`.  Create a file in your home directory:
+```
+touch $HOME/.dontsetcudavisibledevices
+```
+
+You will then need to use a Python script to set the CUDA_VISIBLE_DEVICES for each process individually based on the `$PBS_GPUFILE` contents.
+
 Example running an MPI job across 4 GPUs:
 ```tcsh
 #!/bin/tcsh
@@ -363,17 +438,12 @@ Example running an MPI job across 4 GPUs:
 # Change to working directory used for job submission
 cd $PBS_O_WORKDIR
 
+# Set CUDA_VISIBLE_DEVICES for this process
+python build-mpirun-configfile.py progname args
+
 # Launch MPI job.
-mpirun -rmk pbs progname
+mpirun -configfile configfile
 ```
-
-Using a single GPU is also easy, since the `CUDA_VISIBLE_DEVICES` environment variable will be set automatically so that the CUDA driver only allows access to a single GPU.
-**NOTE: Temporarily, users will need to set `CUDA_VISIBLE_DEVICES` themselves:**
-```
-export CUDA_VISIBLE_DEVICES=`cat $PBS_GPUFILE | awk -F"-gpu" '{ printf A$2;A=","}'`
-```
-
-**NOTE: The wallclock limit for the `gpu` queue is 72 hours (`72:00:00`)**
 
 ## Submitting jobs with dependencies
 
