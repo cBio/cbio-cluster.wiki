@@ -368,6 +368,10 @@ mpirun -rmk pbs progname
 ```
 
 Using a single GPU is also easy, since the `CUDA_VISIBLE_DEVICES` environment variable will be set automatically so that the CUDA driver only allows access to a single GPU.
+**NOTE: Temporarily, users will need to set `CUDA_VISIBLE_DEVICES` themselves:**
+```
+export CUDA_VISIBLE_DEVICES=`cat $PBS_GPUFILE | awk -F"-gpu" '{ printf A$2;A=","}'`
+```
 
 **NOTE: The wallclock limit for the `gpu` queue is 72 hours (`72:00:00`)**
 
