@@ -443,6 +443,26 @@ Example: To start an interactive job with time limit of 1 hour, requesting one G
 qsub -I -q active -l walltime=01:00:00 -l nodes=1:ppn=1:gpus=1:shared:gtx680
 ```
 
+## Submitting Interactive Jobs that support X11 forwarding
+
+Sometimes an interactive job contains a graphical component. In order to forward X11 from a job running on a compute node interactively these prerequisites must exist.
+
+First, your SSH session to HAL must be doing X11 forwarding properly to your X11 display. An example is below.
+```
+ssh -X hal.cbio.mskcc.org
+mskcc-ln1 ~]$ echo $DISPLAY
+localhost:15.0
+mskcc-ln1 ~]$ xeyes
+```
+If you do not see big silly eyes looking at your cursor consult the manpage for ssh to make sure you are forwarding X11 properly. Sometimes the "-Y" argument is needed depending on your X11 desktop configuration.
+
+Once that works, interactive qsub sessions support adding the "-X" flag. For example:
+```
+qsub -X -I -l walltime=02:00:00,nodes=1:ppn=1 -q active
+```
+Should start a job with forwarded X11 on the node it is scheduled on. Please note, forwarding X11 requires you keep the SSH session running to HAL. You cannot exit and expect graphical applications to appear on your desktop.
+
+
 ## Killing jobs
 
 Use `qdel <jobid>` to kill your batch job by job id.
