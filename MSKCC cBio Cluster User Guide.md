@@ -484,7 +484,27 @@ Job ID                    Name             User            Time Use S Queue
 ```
 `qstat -a` prints in an alternative format, with additional info for each job such as node and task counts, and requested memory size.
 
-`showstart <job_id>` will give you an estimated starting time if the load is high. Keep in mind that the cluster runs on PST
+`showstart <job_id>` will give you an estimated starting time if the load is high. Keep in mind that the cluster runs on EST.
+
+The Moab command `showstate` gives a quick overview of the cluster and running jobs.
+
+The Moab command `showres -n -g` provides a useful reservation summary by node. 
+```
+> showres -n -g
+reservations on Fri Oct 31 13:49:46
+
+NodeName             Type      ReservationID   JobState Task       Start    Duration  StartTime           
+
+gpu-1-4               Job            2495114    Running    1 -2:06:43:05  3:00:00:00  Wed Oct 29 07:06:41
+gpu-1-4               Job            2497256    Running    1 -2:01:13:54  3:00:00:00  Wed Oct 29 12:35:52
+gpu-1-4               Job            2497264    Running    1 -2:01:00:30  3:00:00:00  Wed Oct 29 12:49:16
+gpu-1-4               Job            2498684    Running    1 -1:22:30:43  3:00:00:00  Wed Oct 29 15:19:03
+gpu-1-4               Job            2499850    Running    4 -1:17:40:57  3:00:00:00  Wed Oct 29 20:08:49
+gpu-1-4               Job            2499902    Running    1 -1:14:31:32  3:00:00:00  Wed Oct 29 23:18:14
+gpu-1-4               Job            2499904    Running    1 -1:14:26:23  3:00:00:00  Wed Oct 29 23:23:23
+gpu-1-4               Job            2499906    Running    1 -1:13:25:38  3:00:00:00  Thu Oct 30 00:24:08
+```
+
 
 ## Displaying summary of completed jobs 
 
