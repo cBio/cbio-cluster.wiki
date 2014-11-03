@@ -142,6 +142,7 @@ ssh username@140.163.0.215
 ## What to do if you need help logging in
 
 If you have issues with logging in, please email the ClusterGuys <bothguys@clusterguys.com>.
+Please **only** email them if you are having trouble logging in---any other questions or issues should use the [GitHub issue tracker](https://github.com/cbio/cbio-cluster/issues).
 
 # Running jobs
 
