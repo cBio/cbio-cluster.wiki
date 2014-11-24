@@ -1,4 +1,4 @@
-# 3 Why does Java on mskcc-ln aka Hal say this when I run it:
+###  Why does Java on mskcc-ln aka Hal say this when I run it:
 ```
 java --version
 Unrecognized option: --version
