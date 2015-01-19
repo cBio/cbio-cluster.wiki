@@ -35,6 +35,12 @@ There are 30 compute nodes in the cluster, each containing
 
 The compute nodes are provided by [Exxact Corp](http://exxactcorp.com/).  See [this link](http://exxactcorp.com/index.php/solution/solu_detail/73) for an image of the node chassis.
 
+In addition, there are 2 compute nodes (Dell R820), each containing
+* 4x [Intel(R) Xeon(R) CPU E5-4640 0 @ 2.40G] in [hyperthreaded](http://en.wikipedia.org/wiki/Hyper-threading) mode, providing a total of 64 threads per node
+* 512GB memory (32 x 16GB DDR3 1600MHz ECC/Reg server memory)
+* 10GE ethernet interfaces [[Intel E10G42BTDA Server Adapter X520-DA2 10Gbps PCIe 2.0 x8 2xSFP+ ports](http://ark.intel.com/products/39776/Intel-Ethernet-Converged-Network-Adapter-X520-DA2)] connected to a [Dell PowerConnect 8164F 10GE 48-port switch](http://www.dell.com/us/business/p/powerconnect-8100/pd) 
+* 1GE ipKVM and IMPI2.0 compliant management interfaces connected to a [Dell PowerConnect 2848 1GE 48-port switch](http://www.dell.com/us/business/p/powerconnect-2800/pd)
+
 # Storage
 
 ## Storage overview
