@@ -478,17 +478,17 @@ Example:
 $ qstat
 Job ID                    Name             User            Time Use S Queue
 ------------------------- ---------------- --------------- -------- - -----
-161110.mskcc-fe1           ...o_target-temp ask054          141:01:0 R gpu            
-161111.mskcc-fe1           ...o_target-temp ask054          140:46:4 R gpu            
-161112.mskcc-fe1           ...o_target-temp ask054          140:56:2 R gpu            
-189342.mskcc-fe1           ...ssembly_iso_3 ask054          70:28:15 R gpu            
-189344.mskcc-fe1           ...target-temp_2 ask054          70:24:51 R gpu            
-189345.mskcc-fe1           ...target-temp_2 ask054          70:14:16 R gpu            
-189346.mskcc-fe1           ...target-temp_2 ask054          70:07:30 R gpu            
-189348.mskcc-fe1           ...target-temp_2 ask054          68:28:11 R gpu            
-198319.mskcc-fe1           gpu              rcw             70:26:31 R batch          
-198320.mskcc-fe1           gpu              rcw             70:22:06 R batch          
-198664.mskcc-fe1           QLOGIN           lehmann         04:31:57 R batch          
+161110.mskcc-fe1           ...o_target-temp [user]          141:01:0 R gpu            
+161111.mskcc-fe1           ...o_target-temp [user]          140:46:4 R gpu            
+161112.mskcc-fe1           ...o_target-temp [user]          140:56:2 R gpu            
+189342.mskcc-fe1           ...ssembly_iso_3 [user]          70:28:15 R gpu            
+189344.mskcc-fe1           ...target-temp_2 [user]          70:24:51 R gpu            
+189345.mskcc-fe1           ...target-temp_2 [user]          70:14:16 R gpu            
+189346.mskcc-fe1           ...target-temp_2 [user]          70:07:30 R gpu            
+189348.mskcc-fe1           ...target-temp_2 [user]          68:28:11 R gpu            
+198319.mskcc-fe1           gpu              [user]          70:26:31 R batch          
+198320.mskcc-fe1           gpu              [user]          70:22:06 R batch          
+198664.mskcc-fe1           QLOGIN           [user]         04:31:57 R batch          
 ```
 `qstat -a` prints in an alternative format, with additional info for each job such as node and task counts, and requested memory size.
 
