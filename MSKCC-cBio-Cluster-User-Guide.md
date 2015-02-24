@@ -582,6 +582,20 @@ http://hal.cbio.mskcc.org/ganglia/
 
 [Useful Torque and Moab commands for managing and monitoring batch jobs](https://github.com/cBio/cbio-cluster/wiki/Useful-torque-and-moab-commands-for-managing-batch-jobs)
 
+# Cleaning up after jobs
+
+While normally most items involving a completed job are cleaned up by the process simply exiting a couple of items unless the user cleans them up will be handled as follows.
+
+## Shared Memory Segments
+
+If a user job leaves a shared memory segment on the system it will persist until a nightly cron job evaluates its impact. If the memory consumed by the shared memory segment is larger than 1GB the user will be emailed about it and the memory segment will be deleted. This will only be done if the shared memory segment has no processes attached to it.
+
+Smaller shared memory segments will be removed without emailing after one week. 
+
+## Scratch Disk Space
+
+Currently no automated processes go and clean the /scratch areas on the nodes. So if your job makes use of the /scratch areas on the nodes it is up to the user to go remove leftover items there. 
+
 # Globally-installed software
 
 ## Installed software packages
