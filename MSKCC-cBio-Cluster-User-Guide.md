@@ -623,6 +623,29 @@ You will get an interactive shell. You can start matlab with:
 
 There are a limited number of floating and node-locked licenses which may be requested as resources in the batch queue environment.
 **TODO: Document batch queue license requests for Matlab**
+### Ruby Version Manager
+
+The Ruby Version Manager (RVM) https://rvm.io/ is installed as a module and gives you many options for dealing with Ruby variations and development needs.
+
+The recommended procedure for using RVM on the cluster is:
+
+```
+module initadd rvm
+```
+This will add the rvm binary to your path on subsequent logins. Then it is wish to choose a Ruby version from your .bash_profile along the lines of:
+```
+rvm use default
+```
+Or the more current ones can be chosen after viewing:
+```
+rvm list
+```
+If a user wants to self-maintain ruby versions or gems the rvm user command allows the selection of homedir maintained items. Most users will probably want to minimally select:
+```
+rvm user gemsets
+```
+Which then allows the user to add the various gems they would need easily. 
+
 
 ## Modules
 
