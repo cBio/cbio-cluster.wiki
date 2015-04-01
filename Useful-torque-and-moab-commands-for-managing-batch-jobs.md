@@ -14,6 +14,10 @@ showstart           # show estimated start time, based on requested job times
 checkjob [jobid]    # show info on current status of job. Can be useful 
                     # working out why a job is not starting. Use -v flag 
                     # for detailed per-node info.
+qstat -t            # expands array jobs
+
+mjobctl -s [jobid]  # suspend job
+mjobctl -r [jobid]  # resume job
 ```
 
 ## Location of Torque log archives
@@ -27,8 +31,3 @@ This is useful for commands like tracejob which basically crawls those logs look
 
 At this time the Moab logs are NOT replicated off the Moab server. (Being looked at)
 
-qstat -t            # expands array jobs
-
-mjobctl -s [jobid]  # suspend job
-mjobctl -r [jobid]  # resume job
-```
