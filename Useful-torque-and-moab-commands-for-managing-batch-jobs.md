@@ -14,6 +14,7 @@ showstart           # show estimated start time, based on requested job times
 checkjob [jobid]    # show info on current status of job. Can be useful 
                     # working out why a job is not starting. Use -v flag 
                     # for detailed per-node info.
+```
 
 ## Location of Torque log archives
 
