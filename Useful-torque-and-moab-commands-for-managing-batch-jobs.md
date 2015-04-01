@@ -27,7 +27,7 @@ Every 15 minutes the primary Torque server logs are rsync'd to mskcc-ln1 in the 
 /var/spool/torque/server_priv/accounting/
 /var/spool/torque/server_logs/
 ```
-This is useful for commands like tracejob which basically crawls those logs looking for and summarizing data from them for a particular job.
+This is useful for commands like __tracejob__ which basically crawls those logs looking for and summarizing data from them for a particular job.
 
 At this time the Moab logs are NOT replicated off the Moab server. (Being looked at)
 
