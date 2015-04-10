@@ -574,7 +574,7 @@ To delete the entire array job be sure to include the trailing [] syntax:
 qdel 282829[]    # deletes entire array job
 qdel 282829[1]   # deletes single entry in array job
 qdel -t 2-5 282829[]   # deletes range of items in array job
-del -t 1,5,6 282829[]  # another example of deleting specific array job members
+qdel -t 1,5,6 282829[]  # deleting specific array job members
 ```
 
 
