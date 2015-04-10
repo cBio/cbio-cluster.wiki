@@ -567,6 +567,18 @@ Use `qdel <jobid>` to kill your batch job by job id.
 
 On heavily overloaded nodes, this may take up to half an hour to actually kill and purge the job.
 
+Array jobs have a few extra items that can be done when deleting them. 
+
+To delete the entire array job be sure to include the trailing [] syntax:
+```
+qdel 282829[]    # deletes entire array job
+qdel 282829[1]   # deletes single entry in array job
+qdel -t 2-5 282829[]   # deletes range of items in array job
+del -t 1,5,6 282829[]  # another example of deleting specific array job members
+```
+
+
+
 ## Ganglia
 
 There is a Ganglia system installed on the system. On Mac OS one can access ganglia via the web browser using these commands (hint: create an alias; Linux: replace open with firefox or your favorite browser):
