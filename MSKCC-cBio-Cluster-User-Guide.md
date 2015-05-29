@@ -130,7 +130,7 @@ Your `ssh` public key on *nix systems is generally found in your home directory 
 ```
 If you do not have such a file, generate an ssh public key:
 ```tcsh
-ssh-keygen -t dsa -N ''
+ssh-keygen -t rsa -N ''
 ```
 and follow the prompts. Be aware the -N argument is creating the key without a passphrase. Consult the ssh-keygen and ssh manpages for adding a passphrase and using it during login. 
 
