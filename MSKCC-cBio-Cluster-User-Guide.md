@@ -140,10 +140,10 @@ Password-based login is not currently supported.  Login via activation of truste
 
 ## Logging in
 
-You can `ssh` to `140.163.0.215` to log in:
+You can `ssh` to `hal.cbio.mskcc.org` to log in:
 
 ```tcsh
-ssh username@140.163.0.215
+ssh username@hal.cbio.mskcc.org
 ```
 
 ## What to do if you need help logging in
