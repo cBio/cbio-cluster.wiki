@@ -69,7 +69,11 @@ Groups also have non-backup group storage located in `/cbio/xxlab/nobackup` that
 
 ## Quotas
 
-The total storage space accessible to all groups is limited.  Quotas are not currently enforced, but will be imposed as the disk starts to fill up.  The quotas will be posted here when this occurs.
+The total storage space accessible to all groups is limited.  Quotas are not currently enforced, but will be imposed as the disk starts to fill up.  
+
+We are currently running with un-enforced soft quotas at the user level only. A simple wrapper around the GPFS mmlsquota command is available on HAL if you type: cbioquota
+
+It attempts to present a friendly summary of your user and future group quotas. 
 
 ## Local node scratch space
 
