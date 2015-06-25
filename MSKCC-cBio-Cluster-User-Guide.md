@@ -74,7 +74,27 @@ The total storage space accessible to all groups is limited.  Quotas are not cur
 We are currently running with un-enforced soft quotas at the user level only. A simple wrapper around the GPFS mmlsquota command is available on HAL if you type: 
 
 ```
-cbioquota
+mskcc-ln1> cbioquota
+
+Please note currently all the quotas below are soft quotas and are not enforced.
+This is purely to give users a way of determining their disk usage quickly.
+
+Quotas for uid=9999(username) gid=9999(usergroup)
+
+This is your current usage in GB
+                             |
+                             V
+                         Block Limits                  
+Filesystem type             GB      quota      limit   
+gpfsdev    USR              200     51200          0   
+
+GROUP usergroup
+
+Disk quotas for group usergroup (gid 9999):
+                         Block Limits                  
+Filesystem type             GB      quota      limit   
+gpfsdev    GRP         no limits                       
+
 ```
 
 It attempts to present a friendly summary of your user and future group quotas. 
