@@ -151,6 +151,8 @@ Email Kadeem Ho Sang `<hosangk@mskcc.org>` with an account creation request.  He
 * BIC cluster UID/GID (if you have one already)
 * `ssh` public key
 
+### SSH key details
+
 Your `ssh` public key on *nix systems is generally found in your home directory under one of the following filenames:
 ```tcsh
 ~/.ssh/id_rsa.pub
