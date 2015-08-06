@@ -180,7 +180,7 @@ ssh username@hal.cbio.mskcc.org
 
 Once you have gained access to your HAL account using the SSH keys provided on the form you are welcome to add additional keys at any time with no contact of the sysadmins required.
 
-A simple method to do this is locate the public portion of the key you wish to add. It will usually live in your homedir .ssh and end with a .pub extension. It will look similar to the example below.
+A simple method to do this is locate the public portion of the key you wish to add. It will usually live in your desktop or non-Hal system homedir subdirector .ssh and end with a .pub extension. It will look similar to the example below.
 
 ```
 ssh-rsa AAA(lots more letters and numbers)  username@system
