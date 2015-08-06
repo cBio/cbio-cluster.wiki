@@ -176,6 +176,26 @@ You can `ssh` to `hal.cbio.mskcc.org` to log in:
 ssh username@hal.cbio.mskcc.org
 ```
 
+## Adding extra SSH authorized keys after initial login
+
+Once you have gained access to your HAL account using the SSH keys provided on the form you are welcome to add additional keys at any time with no contact of the sysadmins required.
+
+A simple method to do this is locate the public portion of the key you wish to add. It will usually live in your homedir .ssh and end with a .pub extension. It will look similar to the example below.
+
+```
+ssh-rsa AAA(lots more letters and numbers)  username@system
+```
+
+
+Simply copy and paste (being careful to preserve it all on one line) the key from a connection made using your earlier key to the following file located on the Hal cluster in your homedirectory:
+```
+.ssh/authorized_keys
+```
+
+Do NOT delete the key already there. Append your extra key to that list of authorized keys. 
+
+Then test by trying to login using the private part of the added key. If you are asked for a password go back and carefully check you don't have line breaks or other issues with the added key. 
+
 ## What to do if you need help logging in
 
 If you have issues with logging in, please email the ClusterGuys <bothguys@clusterguys.com>.
