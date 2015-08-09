@@ -176,25 +176,28 @@ You can `ssh` to `hal.cbio.mskcc.org` to log in:
 ssh username@hal.cbio.mskcc.org
 ```
 
-## Adding extra SSH authorized keys after initial login
+## Logging in from other machines
 
-Once you have gained access to your HAL account using the SSH keys provided on the form you are welcome to add additional keys at any time with no contact of the sysadmins required.
+If you would like to log into HAL from another machine, you will need to add your [SSH public key](http://www.ece.uci.edu/~chou/ssh-key.html) to your `~/.ssh/authorized_keys` file on HAL.  You can do this yourself---there is no need to contact the sysadmins to do this for you.
 
-A simple method to do this is locate the public portion of the key you wish to add. It will usually live in your desktop or non-Hal system homedir subdirectory _.ssh_ and end with a _.pub_ extension. It will look similar to the example below.
-
+From the **new machine** you would like to log in from, locate your public key (generally `~/.ssh/id_rsa.pub`, or `~/.ssh/id_dsa.pub` on `linux` or `osx` systems).  Note that you also have *private* keys (`~/.ssh/id_rsa` and `~/.ssh/id_dsa`) that should *not* be used here.  If you cannot find the public keys, you can generate a new one using
 ```
-ssh-rsa AAA(lots more letters and numbers)  username@system
+ssh-keygen -t dsa
 ```
-
-
-Simply copy and paste (being careful to preserve it all on one line) the key from a connection made using your earlier key to the following file located on the Hal cluster in your homedirectory:
+Your public key will look something like
 ```
-.ssh/authorized_keys
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDQ8iicpuXcHZn9ppdnDxBSu9VugPXTBSke3eG6tTm+vrAHTDZaCNYAV87ejFfEyrRRISOAFSA5m6xkMki3WlC/ebI3m595GKxHL447Lme37mENZ4IV9K1X/aMkVhvOiFaEIFs6yZWteAi9VakQP5M5DG2ul8i/sJ4NNd/JU+00QvcrHc4D1DhMaNy6vbmlF7USLS6z/8NlQSWjxo+pA5HnSC//azY0ZFZLqVIqwtzZGlTe94e36BUqGyoD3ndGFLFjZbEufHxX3l47RNM+XUaM9BDUSRKeFJtWg1Cx7IWTPiKDBrhozx5yzGZSGVf1dn/Vn4p1SaDEXnbj44aam9U9 username@systemname
 ```
-
-Do **NOT** delete the key already there. Append your extra key to that list of authorized keys. 
-
-Then test by trying to login using the private part of the added key. If you are asked for a password go back and carefully check you don't have line breaks or other issues with the added key. 
+or
+```
+ssh-dss AAAAB3NzaC1kc3MAAACBAMoBcHWy/pWU1s3c+dgUfZMl1ldu8eXTKL27Kc5yFmQxD0PB3qLwoUb+T6HK5EVL/WM/nKS7umYFeFlNF7YZjOKnzErUVqbGi9U48coprnGl88goBqJiBQAp2mxfbl8EhPvXK58K7LqPwXoWh1ssSOGipC1+hxJUz0SjOR4zQo8hAAAAFQD/qqz9T6K13HaWtylXAuCLsxHpYQAAAIAuQ9ZG5AfmbdGlluH7nMTuyCyJSYsoddXYwL6RJtvLEaqE2vG7341bWG9j9gZzU2LED59rJUnB0HCrP9pXL957wH6ajto82aGkIOmzAzzLZh5oPWPiVkc9o3wZod86IdQwnclu77f6LY/Q+J1wzihgY+lTsqrbKN/ai5JH21BRWgAAAIBzwOaFCni2k+2IdhtMGyKW0iXqVCyXZL4h8NqoVZHv9ys+H15tegT8Hsd36DRMFcqshGl/nQEAuByXwfKy0l/a0uYFi21hyJcUR8wNv02hlM7Z7V4jkfAPd8c/5X91VLdRG18dy6tJkZQ/AZ0jAdjAAW2KdfU13pSgPSJo1F3bjw== username@systemname
+```
+Append the key (being careful to preserve it all on one line if using copy-paste) to your `~/.ssh/authorized_keys` file on HAL.  Do **NOT** delete any keys already there.  You can use a text editor or `cat` for this purpose:
+```
+cat >> ~/.ssh/authorized_keys
+{paste your key here, press enter, and press ctrl-D}
+```
+Test the new key by trying to log in from the new machine. If you are asked for a password, go back and carefully check you don't have line breaks or other issues with the added key. 
 
 ## What to do if you need help logging in
 
