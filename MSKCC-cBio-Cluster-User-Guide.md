@@ -160,7 +160,7 @@ Your `ssh` public key on *nix systems is generally found in your home directory 
 ```
 If you do not have such a file, generate an ssh public key:
 ```tcsh
-ssh-keygen -t rsa -N ''
+ssh-keygen -t dsa -N ''
 ```
 and follow the prompts. Be aware the -N argument is creating the key without a passphrase. Consult the ssh-keygen and ssh manpages for adding a passphrase and using it during login. 
 
@@ -181,8 +181,8 @@ ssh username@hal.cbio.mskcc.org
 If you would like to log into HAL from another machine, you will need to add your [SSH public key](http://www.ece.uci.edu/~chou/ssh-key.html) to your `~/.ssh/authorized_keys` file on HAL.  You can do this yourself---there is no need to contact the sysadmins to do this for you.
 
 From the **new machine** you would like to log in from, locate your public key (generally `~/.ssh/id_rsa.pub`, or `~/.ssh/id_dsa.pub` on `linux` or `osx` systems).  Note that you also have *private* keys (`~/.ssh/id_rsa` and `~/.ssh/id_dsa`) that should *not* be used here.  If you cannot find the public keys, you can generate a new one using
-```
-ssh-keygen -t dsa
+```tcsh
+ssh-keygen -t dsa -N ''
 ```
 Your public key will look something like
 ```
