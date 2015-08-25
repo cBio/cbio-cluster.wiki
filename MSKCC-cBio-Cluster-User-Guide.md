@@ -13,7 +13,7 @@
 
 **New cluster head node DNS name: hal.cbio.mskcc.org**
 
-The cBio cluster consists of 30 Exxact dual-socket E5-2665 2.4GHz nodes (32 hyperthreads/node) with 256GB of memory.  Each node is configured with 4x NVIDIA GTX-680 [20 nodes] or 4x GTX-Titan [10 nodes] GPUs.
+The cBio cluster consists of 30 Exxact dual-socket E5-2665 2.4GHz nodes (32 hyperthreads/node) with 256GB of memory.  Each node is configured with 4x NVIDIA GTX-680 [18 nodes], 4x GTX-Titan [10 nodes], 4x GTX-980 [1 node], or 4x GTX-TITAN-X [1 node] GPUs.
 
 ## Security policies
 
@@ -30,7 +30,7 @@ Note that GitHub issues will be viewable by all users of the cluster. For securi
 There are 30 compute nodes in the cluster, each containing
 * 2x [Intel Xeon E5-2665 2.4GHz CPUs](http://ark.intel.com/products/64597/) in [hyperthreaded](http://en.wikipedia.org/wiki/Hyper-threading) mode, providing a total of 32 threads per node
 * 256GB memory (16 x 16GB DDR3 1600MHz ECC/Reg server memory)
-* 4x NVIDIA GPUs per node, either [4GB GTX-680s](http://www.geforce.com/hardware/desktop-gpus/geforce-gtx-680/specifications) [20 nodes] or [6GB GTX-Titans](http://www.geforce.com/hardware/desktop-gpus/geforce-gtx-titan/specifications) [10 nodes]
+* 4x NVIDIA GPUs per node, either [4GB GTX-680s](http://www.geforce.com/hardware/desktop-gpus/geforce-gtx-680/specifications) [18 nodes], [6GB GTX-Titans](http://www.geforce.com/hardware/desktop-gpus/geforce-gtx-titan/specifications) [10 nodes], [4GB GTX-980s](http://www.geforce.com/hardware/desktop-gpus/geforce-gtx-980/specifications), [12GB GTX-TITAN-Xs](http://www.geforce.com/hardware/desktop-gpus/geforce-gtx-titan-x/specifications)
 * 10GE ethernet interfaces [[Intel E10G42BTDA Server Adapter X520-DA2 10Gbps PCIe 2.0 x8 2xSFP+ ports](http://ark.intel.com/products/39776/Intel-Ethernet-Converged-Network-Adapter-X520-DA2)] connected to a [Dell PowerConnect 8164F 10GE 48-port switch](http://www.dell.com/us/business/p/powerconnect-8100/pd) 
 * 1GE ipKVM and IMPI2.0 compliant management interfaces connected to a [Dell PowerConnect 2848 1GE 48-port switch](http://www.dell.com/us/business/p/powerconnect-2800/pd)
 
@@ -440,6 +440,19 @@ touch $HOME/.dontsetcudavisibledevices
 This will turn off the automatic setting of `CUDA_VISIBLE_DEVICES`. You will need to set this environment variable manually if you use a single GPU, using:
 ```
 export CUDA_VISIBLE_DEVICES=`cat $PBS_GPUFILE | awk -F"-gpu" '{ printf A$2;A=","}'`
+```
+
+### Selecting specific GPU types
+
+You can add a constraint to your Torque request to specify which class of GPU you want to run on, though limited availability may mean that your job takes longer to start.  Available classes are:
+* `gtx680`: NVIDIA GTX-680 (18 nodes)
+* `gtxtitan`: NVIDIA GTX-TITAN (10 nodes)
+* `gtx980`: NVIDIA GTX-980 (1 node)
+* `gtxtitanx`: NVIDIA GTX-TITAN-X (1 node)
+
+For example, to request a GTX-TITAN-X for interactive benchmarking, use something like
+```
+qsub -I -l walltime=02:00:00,nodes=1:ppn=1:gpus=1:gtxtitanx:exclusive -l mem=4G -q active
 ```
 
 ### Submitting multi-GPU MPI jobs
