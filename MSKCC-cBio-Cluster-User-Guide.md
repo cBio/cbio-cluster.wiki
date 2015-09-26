@@ -8,6 +8,7 @@
 * [Cleaning up after jobs](https://github.com/cBio/cbio-cluster/wiki/MSKCC-cBio-Cluster-User-Guide#cleaning-up-after-jobs)
 * [Globally-installed software](https://github.com/cBio/cbio-cluster/wiki/MSKCC-cBio-Cluster-User-Guide#globally-installed-software)
 * [Datasets and repositories](https://github.com/cBio/cbio-cluster/wiki/MSKCC-cBio-Cluster-User-Guide#datasets-and-repositories)
+* [Frequently asked questions (FAQ)](https://github.com/cBio/cbio-cluster/wiki/FAQ)
 
 # Overview
 
