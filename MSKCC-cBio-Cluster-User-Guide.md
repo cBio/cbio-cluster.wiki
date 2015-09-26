@@ -588,11 +588,16 @@ Usage: `tracejob -lsm <job_id>`
 
 ## Interactive jobs
 
-You can use `qsub -I -q active` to start interactive jobs. The option `-q active` specifies a job on the interactive queue rather than the batch queue.
+You can use [`qsub`](http://docs.adaptivecomputing.com/torque/4-0-2/Content/topics/commands/qsub.htm) to start interactive jobs using `qsub -I -q active`, which requests an interactive session (`-I`) in the special interactive high-priority queue (`-q active`). 
 
 Example: To start an interactive job on one core with time limit of 1 hour:
 ```
 qsub -I -q active -l walltime=01:00:00 -l nodes=1:ppn=1
+```
+
+Example: To start an interactive job running `bash` on one core with a time limit of 4 hours and 4GB of memory:
+```
+qsub -I -q active -l walltime=04:00:00 -l nodes=1:ppn=1 -l mem=4G bash
 ```
 
 Example: To start an interactive job with time limit of 1 hour, requesting one GPU in "shared" mode:
