@@ -247,10 +247,8 @@ Example single CPU job with 24-hour time limit:
 # job name (default = name of script file)
 #PBS -N myjob
 #
-# specify email for notifications
-#PBS -M username@email.com
-#
 # mail settings (one or more characters)
+# email is sent to local user, unless another email address is specified with PBS -M option 
 # n: do not send mail
 # a: send mail if job is aborted
 # b: send mail when job begins execution
@@ -296,10 +294,8 @@ Example 6-process MPI job with 12-hour time limit:
 # job name (default = name of script file)
 #PBS -N myjob
 #
-# specify email for notifications
-#PBS -M username@email.com
-#
 # mail settings (one or more characters)
+# email is sent to local user, unless another email address is specified with PBS -M option 
 # n: do not send mail
 # a: send mail if job is aborted
 # b: send mail when job begins execution
@@ -353,10 +349,8 @@ qsub -t 1-80%10 script.sh
 # job name (default = name of script file)
 #PBS -N myjob
 #
-# specify email for notifications
-#PBS -M ** Your email here ** 
-#
 # mail settings (one or more characters)
+# email is sent to local user, unless another email address is specified with PBS -M option 
 # n: do not send mail
 # a: send mail if job is aborted
 # b: send mail when job begins execution
@@ -412,10 +406,8 @@ Using a single GPU is easy, since the `CUDA_VISIBLE_DEVICES` environment variabl
 # job name (default = name of script file)
 #PBS -N myjob
 #
-# specify email for notifications
-#PBS -M username@email.com
-#
 # mail settings (one or more characters)
+# email is sent to local user, unless another email address is specified with PBS -M option 
 # n: do not send mail
 # a: send mail if job is aborted
 # b: send mail when job begins execution
@@ -495,10 +487,8 @@ Example running an MPI job across 4 GPUs:
 # job name (default = name of script file)
 #PBS -N myjob
 #
-# specify email for notifications
-#PBS -M username@email.com
-#
 # mail settings (one or more characters)
+# email is sent to local user, unless another email address is specified with PBS -M option 
 # n: do not send mail
 # a: send mail if job is aborted
 # b: send mail when job begins execution
