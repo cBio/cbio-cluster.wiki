@@ -202,7 +202,8 @@ Test the new key by trying to log in from the new machine. If you are asked for 
 
 ## What to do if you need help logging in
 
-If you have issues with logging in, please email the ClusterGuys ![Bothguys Email](https://cloud.githubusercontent.com/assets/6439722/10679088/e57295ae-78db-11e5-9c08-e9a1bf86eac8.png).
+If you have issues with logging in, please email the ClusterGuys:
+![Bothguys Email](https://cloud.githubusercontent.com/assets/6439722/10679088/e57295ae-78db-11e5-9c08-e9a1bf86eac8.png).
 
 Please **only** email them if you are having trouble logging in---any other questions or issues should use the [GitHub issue tracker](https://github.com/cbio/cbio-cluster/issues).
 
