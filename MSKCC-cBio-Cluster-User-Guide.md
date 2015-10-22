@@ -24,7 +24,7 @@ The cBio cluster consists of 30 Exxact dual-socket E5-2665 2.4GHz nodes (32 hype
 
 If you are having problems, please raise an issue in the [GitHub issue tracker](https://github.com/cBio/cbio-cluster/issues) describing the issue.  You can also search closed issues to see if someone else has already had a similar problem.
 
-Note that GitHub issues will be viewable by all users of the cluster. For security-sensitive queries, please email `hal-help@cbio.mskcc.org` - this address is directed only to the cluster admins.
+Note that GitHub issues will be viewable by all users of the cluster. For security-sensitive queries, please email ![Hal Help Mailing Address](https://cloud.githubusercontent.com/assets/6439722/10678845/6f28957a-78da-11e5-9693-a0b35afa0f39.png) - this address is directed only to the cluster admins.
 
 ## System configuration
 
