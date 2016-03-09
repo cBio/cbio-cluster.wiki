@@ -1,4 +1,4 @@
-Here are the highlights of the effort to update the cluster. They will go here as I have time. I kept notes. 
+Here are the highlights of the effort to update the cluster. They will go here as I have time. I kept notes. This is a work in progress. 
 
 ### Move the Torque Moab Scheduler to `Hal-Sched1`
 
