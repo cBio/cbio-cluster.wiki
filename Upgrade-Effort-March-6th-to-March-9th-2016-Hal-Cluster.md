@@ -12,7 +12,7 @@ The Torque and Moab server was moved from the smaller Dell R320 system known as 
 
 The environment had been running pretty much the same distro version (CentOS 6.4) as when SDSC originally deployed it almost three years ago. A round of bringing the systems up to the last of the CentOS 6.X line (6.7) of release was performed for all existing Dell and Exxact nodes. These updates are now synchronized to the CBIO group repo system to provide the same versions of systems going forward. 
 
-User facing changes are believed to be minor. Almost all software in this environment comes from the source build modules. While I have not tested every single module there were not compelling version changes that I saw in the updated versions. Please report any such problems and we'll take care of them.
+User facing changes are believed to be minor. Almost all software in this environment comes from the source build modules. While I have not tested every single module there were not compelling version changes that I saw in the updated system RPM versions. Please report any such problems and we'll take care of them.
 
 ### Update GPFS version to last of the 3.5 release
 **Progress: Completed**
@@ -43,7 +43,7 @@ This is a very large item which I will more fully detail shortly. Basically the 
 Work on two groups purchased nodes continues. The process is being entirely automated via a new system for long term growth and maintenance. 
 
 ### Completely remove ROCKS from environment
-**Progress: Completed (I think)
+**Progress: Completed (I think)**
 **User Facing Changes: None**
 
 The management environment known as ROCKS originally deployed by SDSC has been removed and replaced with puppet. Some remnants involving network services were still in partial use. 
