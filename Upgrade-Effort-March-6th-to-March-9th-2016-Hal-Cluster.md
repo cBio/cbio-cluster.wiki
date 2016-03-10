@@ -4,7 +4,7 @@ Here are the highlights of the effort to update the cluster. They will go here a
 **Progress: Completed.**
 **User Facing Changes: Believed Minor**
 
-The Torque and Moab server was moved from the smaller Dell R320 system known as `mskcc-fe1` to a larger R620 system better suited for the role. Configuration was NOT changed. Versions remain the same. The main user facing change would be that the job "full name" now contains the hostname `hal-sched1.local` at the end of it instead of `mskcc-fe1.local`. 
+The Torque and Moab server was moved from the smaller Dell R320 system known as `mskcc-fe1` to a larger R620 system named `hal-sched1` better suited for the role. Configuration was NOT changed. Versions remain the same. The main user facing change would be that the job "full name" now contains the hostname `hal-sched1.local` at the end of it instead of `mskcc-fe1.local`. 
 
 ### Update all servers and nodes to CBIO synchronized repo CentOS 6.7
 **Progress: Completed.**
@@ -36,7 +36,7 @@ Systems running for > 590 days tend to get behind on Dell firmware revisions. Du
 
 This is a very large item which I will more fully detail shortly. Basically the entire pre-existing physical network of the Hal cluster was replaced for growth and attachment of the several new nodes with a core switch. 
 
-### Addition of several new nodes
+### Addition of several new nodes and two new head nodes
 **Progress: Still being worked on**
 **User Facing Changes: Will be some additional queues and nodes shortly**
 
