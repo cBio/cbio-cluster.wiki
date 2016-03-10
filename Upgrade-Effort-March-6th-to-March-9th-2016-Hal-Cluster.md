@@ -37,8 +37,8 @@ Systems running for > 590 days tend to get behind on Dell firmware revisions. Du
 This is a very large item which I will more fully detail shortly. Basically the entire pre-existing physical network of the Hal cluster was replaced for growth and attachment of the several new nodes with a core switch. 
 
 ### Addition of several new nodes
-**Progress: Still being worked on
-**User Facing Changes: Will be some additional queues and nodes shortly
+**Progress: Still being worked on**
+**User Facing Changes: Will be some additional queues and nodes shortly**
 
 Work on two groups purchased nodes continues. The process is being entirely automated via a new system for long term growth and maintenance. 
 
@@ -51,7 +51,7 @@ The management environment known as ROCKS originally deployed by SDSC has been r
 ### New deployment system for new nodes with CBIO management
 
 ### Resolve some node hardware issues
-**Progress: One matter open
+**Progress: One matter open**
 **User Facing Changes: None**
 
 A few older nodes continue to have periodic problems. One was repaired. One requires a replacement motherboard. The vendor has been notified. 
