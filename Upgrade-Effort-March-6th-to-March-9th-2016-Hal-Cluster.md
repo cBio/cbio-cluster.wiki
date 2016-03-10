@@ -20,7 +20,7 @@ User facing changes are believed to be minor. Almost all software in this enviro
 
 A minor patch release for GPFS itself was deployed to all servers and clients. 
 
-### Update per Dell recommendation a set of Toshiba firmwares on drives in arrays
+### Update per Dell recommendation a set of Toshiba firmware on drives in arrays
 **User Facing Changes: None**
 
 Dell has recommended that a firmware release that came on many of our replaced drives from Toshiba would be best moved to a higher version. The details of the reason involve a very unlikely situation during a sudden power outage. Not all drives had the older version but due to the disabling of full replication array updates require the downing of the filesystem. Drives containing the older firmware were upgraded.
