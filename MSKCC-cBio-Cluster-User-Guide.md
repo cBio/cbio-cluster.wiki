@@ -685,7 +685,7 @@ In most cases when a job exits that directory will be deleted. In some situation
 * The directory `/scratch/docker` which is where the docker images and state is kept will not be touched.
 * ALL OTHER items in `/scratch` shortly older than for a first pass of 365 days will be deleted.
 
-** CURRENT POLICY **
+**CURRENT POLICY**
 Currently no automated processes go and clean the /scratch areas on the nodes. So if your job makes use of the /scratch areas on the nodes it is up to the user to go remove leftover items there. 
 
 # Globally-installed software
