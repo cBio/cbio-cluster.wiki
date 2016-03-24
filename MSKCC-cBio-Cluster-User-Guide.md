@@ -671,6 +671,21 @@ Smaller shared memory segments will be removed without emailing after one week.
 
 ## Scratch Disk Space
 
+**PROPOSED CHANGE FOLLOWS. THIS IS NOT IMPLEMENTED AT THIS TIME**
+
+Torque by default creates a TMPDIR variable and area for jobs to automatically use if they want. For example on a submitted job there will be automatically made a directory in `/scratch` similar to the below. 
+
+```
+TMPDIR=/scratch/7048239.hal-sched1.local
+```
+In most cases when a job exits that directory will be deleted. In some situations we've seen that not happen and as such we will be starting the following cron based cleaning routines of the `/scratch` area soon.
+
+* The directory `/scratch/shared` is consider a persistent non-managed place for manually sync'd user data on a node. The cron script will NOT apply age based delete to _anything_ in this directory. So if you have placed items in /scratch itself please consider moving them to /scratch/shared.
+* No directory matching the above pattern of the jobid will be touched. 
+* The directory `/scratch/docker` which is where the docker images and state is kept will not be touched.
+* ALL OTHER items in `/scratch` shortly older than for a first pass of 365 days will be deleted.
+
+** CURRENT POLICY **
 Currently no automated processes go and clean the /scratch areas on the nodes. So if your job makes use of the /scratch areas on the nodes it is up to the user to go remove leftover items there. 
 
 # Globally-installed software
