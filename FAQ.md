@@ -1,8 +1,22 @@
+####  Why is my job not running?
+To see what resources your job is waiting on, try running [`checkjob`](http://docs.adaptivecomputing.com/maui/commands/checkjob.php):
+```bash
+checkjob -v -v -v <jobid>
+```
+If you want to see the latest time your job is scheduled (note it might start earlier), you can use [`showstart`](http://docs.adaptivecomputing.com/maui/commands/showstart.php):
+```bash
+showstart <jobid>
+```
+The [`mdiag`](http://docs.adaptivecomputing.com/maui/commands/mdiag.php) command may provide useful information if nothing else seems to be helping:
+```bash
+mdiag -j <jobid>
+```
+
 ####  Why does Java die with memory errors?
 
 When running `java` on the login node (`hal.cbio.mskcc.org` or `mskcc-ln1`), you might see
-```
-[chodera@mskcc-ln1 ~]$ java
+```bash
+[username@mskcc-ln1 ~]$ java
 Error occurred during initialization of VM
 Could not reserve enough space for object heap
 Could not create the Java virtual machine.
