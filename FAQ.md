@@ -11,7 +11,7 @@ The [`mdiag`](http://docs.adaptivecomputing.com/maui/commands/mdiag.php) command
 ```bash
 mdiag -j <jobid>
 ```
-
+For more information, see [useful Torque/Moab commands for managing jobs](https://github.com/cBio/cbio-cluster/wiki/Useful-torque-and-moab-commands-for-managing-batch-jobs).
 ####  Why does Java die with memory errors?
 
 When running `java` on the login node (`hal.cbio.mskcc.org` or `mskcc-ln1`), you might see
