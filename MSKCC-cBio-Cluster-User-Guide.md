@@ -269,7 +269,7 @@ cd $PBS_O_WORKDIR
 ./myprog
 ```
 
-Example 6-process MPI job with 12-hour time limit:
+Example 6-process MPI job on a single node with 12-hour time limit:
 ```tcsh
 #!/bin/tcsh
 #  Batch script for 6-process MPI CPU job.
@@ -316,6 +316,19 @@ cd $PBS_O_WORKDIR
 mpirun -rmk pbs progname
 ```
 where the `-rmk pbs` instructs the hydra `mpirun` version to use the PBS resource manager kernel to take information about the number of processes to launch from PBS environment variables.
+
+If you want to allow the MPI proceses to run on any node (rather than force them to run on the same node), you can change
+```tcsh
+# nodes: number of nodes
+#   ppn: number of processes per node
+#PBS -l nodes=1:ppn=6
+```
+to 
+```tcsh
+# nodes: number of processes
+#   tpn: number of threads per node
+#PBS -l nodes=6,tpn=1
+```
 
 ## Submitting multiple jobs via array submission
 
@@ -457,7 +470,12 @@ Since the GPUs available on different nodes may differ, you will need to manuall
 touch $HOME/.dontsetcudavisibledevices
 ```
 
-You will then need to use a Python script to set the CUDA_VISIBLE_DEVICES for each process individually based on the `$PBS_GPUFILE` contents.
+You should use conda or miniconda to install [clusterutils](https://github.com/choderalab/clusterutils) to add some helpful MPI configfile building scripts to your path:
+```bash
+conda install -c omnia clusterutils
+```
+
+You will then need to use `build_mpirun_configfile` to set the CUDA_VISIBLE_DEVICES for each process individually based on the `$PBS_GPUFILE` contents.
 
 Example running an MPI job across 4 GPUs:
 ```tcsh
@@ -506,12 +524,28 @@ Example running an MPI job across 4 GPUs:
 cd $PBS_O_WORKDIR
 
 # Set CUDA_VISIBLE_DEVICES for this process
-python build-mpirun-configfile.py progname args
+build_mpirun_configfile progname args
 
 # Launch MPI job.
 mpirun -configfile configfile
 ```
 
+If you don't need the GPUs to be on a single node, you can change
+```tcsh
+# nodes: number of nodes
+#   ppn: number of processes per node
+#  gpus: number of gpus per node
+#  GPUs are in 'exclusive' mode by default, but 'shared' keyword sets them to shared mode.
+#PBS -l nodes=1:ppn=4:gpus=4:shared
+```
+to 
+```tcsh
+# nodes: number of process sets
+#   tpn: number process sets to launch on each node
+#  gpus: number of gpus per process set
+#  GPUs are in 'exclusive' mode by default, but 'shared' keyword sets them to shared mode.
+#PBS -l nodes=4,tpn=1,gpus=1:shared
+```
 ## Submitting jobs with dependencies
 
 Sometimes it is necessary to specify dependencies on the order in which jobs must be run. For example, if there are two tasks, job_A and job_B, and job B must only be executed after job A is completed, this can be achieved by specifying a job dependency. To do so, keep track of the job IDs and pass these to qsub:
