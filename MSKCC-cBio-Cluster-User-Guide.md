@@ -18,13 +18,12 @@ The cBio cluster consists of 30 Exxact dual-socket E5-2665 2.4GHz nodes (32 hype
 
 ## Security policies
 
-**No PHI is allowed on this cluster.**
+**No PHI is allowed on this cluster.**  
+User accounts are requested internally on the HPC website at MSKCC.  For external collaborator account requests, please visit:  https://www.mskcc.org/collaborator-access
 
 ## Getting help
 
-If you are having problems, please raise an issue in the [GitHub issue tracker](https://github.com/cBio/cbio-cluster/issues) describing the issue.  You can also search closed issues to see if someone else has already had a similar problem.
-
-Note that GitHub issues will be viewable by all users of the cluster. For security-sensitive queries, please email ![Hal Help Mailing Address](https://cloud.githubusercontent.com/assets/6439722/10678845/6f28957a-78da-11e5-9693-a0b35afa0f39.png) - this address is directed only to the cluster admins.
+If you are having problems please email hpc-request 'at' cbio.mskcc.org
 
 ## System configuration
 
@@ -70,7 +69,7 @@ Groups also have non-backup group storage located in `/cbio/xxlab/nobackup` that
 
 ## Quotas
 
-The total storage space accessible to all groups is limited.  Quotas are not currently enforced, but will be imposed as the disk starts to fill up.  
+The total storage space accessible to all groups is limited.  Quotas are not currently enforced, but we will be charging for storage use on the amount of space you use at the rate of $35/TB/month.  This is posted and discussed further on the internal HPC website for MSKCC.
 
 We are currently running with un-enforced soft quotas at the user level only. A simple wrapper around the GPFS mmlsquota command is available on HAL if you type: 
 
@@ -144,10 +143,11 @@ The storage subsystem consists of
 
 ## Obtaining access (getting an account)
 
-Email Kadeem Ho Sang `<hosangk@mskcc.org>` with an account creation request.  He will provide you with a link to a form to fill out.  The following details will be needed:
+HPC Request`<hpc-request@cbio.mskcc.org>` with an account creation request.   The following details will be needed:
 * full name
-* sponsoring cBio laboratory
+* sponsoring cBio laboratory 
 * email address
+* reason for access (eg.. grant proposal, funded grant, data sharing)
 * mobile phone number (in case we have to contact you in emergencies)
 * BIC cluster UID/GID (if you have one already)
 * `ssh` public key
