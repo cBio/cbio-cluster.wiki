@@ -1,22 +1,131 @@
-# Docker
+# tl;dr
 
-On hal, we require Docker to use TensorFlow. 
+1. `qsub -I -l nodes=1:gpus=1:gtxtitan:docker` to get a docker enabled Titan GPU. Become a member of the docker group if you are not one already. Run `group $USER` to find out.
+2. `module load Anaconda cudnn/7.0 cuda/7.5`
+3. `nvidia-smi`. Figure out which GPU you want to use (the one which is being used the least) and run `export CUDA_VISIBLE_DEVICES=gpu_number`. Where `gpu_number` is the GPU you want to use.
+4. Either:
+  a. Build your own image by copying the [Dockerfile](#Dockerfile) to a file named "Dockerfile" in your project, `cd`ing into your project's directory and running
+  ```
+  docker build -t username:tagname .
+  ```
+  b. Or, just use a prebuilt image `gideonite/hal-tf`. As of today <June 15, 2016> there is no centralized DockerHub directory (TODO).
+5. Copy [the script](# Docker Run Script) and use it to run the image. Namely,
+```
+docker_run_gpu.sh -v /path/to/your-code-or-data:/mnt/whereever -it docker-img-tag progname
+```
+Where `docker-img-tag` is either `gideonite/hal-tf` or whatever you replaced `username:tagname` with above. The `-v` argument mounts a directory into your running docker image so that you can access it within the image. `progname` can be any program available within the image. For example, `bash`.
 
-### Minimal set-up:
+# Background
 
-- be a member of the `docker` group
-- interactive job on docker-capable node, e.g.: `qsub -I -l nodes=1:docker -q active` (remember to also request `gpus` if necessary)
-- see [TensorFlow Download and Setup](https://www.tensorflow.org/versions/r0.7/get_started/os_setup.html#docker-installation),
-  - GPU-version, use the [GPU-setup script](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/tools/docker/docker_run_gpu.sh), but see below for notes (replace `/usr/lib/x86_64-linux-gnu/libcuda.*` with `/usr/lib64/libcuda.*`)
-  - non-GPU-version: `docker run -it b.gcr.io/tensorflow/tensorflow`
-- test running a model using, e.g. `python /tensorflow/tensorflow/models/image/mnist/convolutional.py`
+As of today, there is some sort of [shared library incompatability](https://github.com/cBio/cbio-cluster/issues/369) between the cluster and tensorflow. The solution that we have come to is to use Docker to encapsulate the dependencies. You have to go a bit beyond what is listed on the [Tensorflow documentation](https://www.tensorflow.org/versions/r0.9/get_started/os_setup.html#docker-installation) to get an image working with GPU capability, thus this wikipage.
+
+# Hardware Requirements
+
+Docker requires TitanX or better so make sure that you request one of those by running `qsub -I -l nodes=1:gpus=1:gtxtitan:docker`. Make sure you are a member of the docker group.
+
+# Dockerfile
+
+I think that the easiest way to understand is to simply look at the configuation and/or code. The comments above each command explain the significance of each command. I took this directly from the [tensorflow project](https://github.com/tensorflow/tensorflow/tree/master/tensorflow/tools/docker) and made the necessary modifications.
+
+```Dockerfile
+# This is chosen to match what is on hal.
+# There is some confusion about cudnn versions. tl;dr "cuDNN 6.5(v2), 7.0(v3), v5)" See here for more info. https://www.tensorflow.org/versions/r0.9/get_started/os_setup.html.
+FROM nvidia/cuda:7.5-cudnn3-devel
+
+MAINTAINER you
+
+# download a bunch of basic dependencies for tensorflow.
+# apt-get
+RUN apt-get update && apt-get install -y \
+    curl \
+    libfreetype6-dev \
+    libpng12-dev \
+    libzmq3-dev \
+    python-scipy \
+    python-yaml \
+    libhdf5-serial-dev \
+    && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# install pip
+RUN curl -O https://bootstrap.pypa.io/get-pip.py && \
+    python get-pip.py && \
+    rm get-pip.py
+
+# scikit learn is required for skflow
+RUN pip install scikit-learn \
+    h5py \
+
+# jupyter is commonly used as a tool for interactive development. Many machine learners use it.
+RUN pip --no-cache-dir install \
+        ipykernel \
+        jupyter
+
+# install Tensorflow
+# TODO this version should be bumped up to 0.9.0 (June 15, 2016)
+ENV TENSORFLOW_VERSION 0.8.0
+RUN pip install --upgrade https://storage.googleapis.com/tensorflow/linux/gpu/tensorflow-${TENSORFLOW_VERSION}-cp27-none-linux_x86_64.whl
+
+# TODO: I am not familiar with TensorBoard, disabled for the time being but kept around in case someone else wants to use it. If that's you, please update this wiki.
+# TensorBoard
+# EXPOSE 6006
+
+# default command to be run by `docker run`
+CMD ["/bin/bash"]
+```
+
+# Docker Run Script
+
+To make the GPU accessible from within the container one needs to manually link in the relevant libraries. The tensorflow project has a [script]((https://github.com/tensorflow/tensorflow/blob/master/tensorflow/tools/docker/docker_run_gpu.sh)) for this and I made some small modifications for us. 
+
+```sh
+#!/usr/bin/env bash
+set -e
+
+export CUDA_HOME=${CUDA_HOME:-/usr/local/cuda}
+
+if [ ! -d ${CUDA_HOME}/lib64 ]; then
+  echo "Failed to locate CUDA libs at ${CUDA_HOME}/lib64."
+  exit 1
+fi
+
+# mounts each library that matches the patterns libcuda.* and nvidia*
+export CUDA_SO=$(\ls /usr/lib64/libcuda.* | \
+                    xargs -I{} echo '-v {}:{}')
+export DEVICES=$(\ls /dev/nvidia* | \
+                    xargs -I{} echo '--device {}:{}')
+
+# mounts the two modules.
+MODULES=""
+for module in "/lib/modules/2.6.32-573.7.1.el6.x86_64/modules.dep.bin", "/lib/modules/2.6.32-573.7.1.el6.x86_64/kernel/drivers/video/nvidia.ko"; do
+    MODULES=" -v "$module":"$module" "$MODULES
+done
+
+# sets up $LD_LIBRARY_PATH and sets CUDA_VISIBLE_DEVICES to whatever
+# is in the current environment.
+ENVI="--env LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib64/"
+ENVI=$ENVI" --env CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES" # fetch var from current env.
+
+if [[ "${DEVICES}" = "" ]]; then
+  echo "Failed to locate NVidia device(s). Did you want the non-GPU container?"
+  exit 1
+fi
+
+docker run -it $CUDA_SO $MODULES $DEVICES $ENVI "$@"
+
+```
+
+# Appendix
+
+## General
 
 To have access to data outside the docker container, mount a directory to e.g. `/mnt`. See [here](https://github.com/cBio/cbio-cluster/wiki/Useful-Docker-Commands-and-Simple-Workflows) for more information.
 In practice you modify the docker run command like so:
 - GPU-version: (inside GPU-setup script) `docker run -it $CUDA_SO $DEVICES -v /path/to/directory/on/hal:/mnt "$@"`
-- non-GPU-version: `docker run -it -v /path/to/directory/on/hal:/mnt b.gcr.io/tensorflow/tensorflow`
+- **non-GPU-version**: `docker run -it -v /path/to/directory/on/hal:/mnt b.gcr.io/tensorflow/tensorflow`
 
-### GPU things
+## GPU things
 
 Firstly, the GPU has to have [CUDA compute capability](https://developer.nvidia.com/cuda-gpus) 3.5 or better, so the GTX-680s aren't good enough. Get a Titan-and-docker-enabled node with e.g. `qsub -I -l nodes=1:gpus=1:gtxtitan:docker:shared -q active`
 
@@ -37,7 +146,12 @@ Thirdly, once you're in the Docker container you need to update `LD_LIBRARY_PATH
 # ldconfig
 ```
 
-# Errors
+## Additional Resources
+
+- HPC has a little intro to Docker [here](http://hpc.mskcc.org/index.php/resources/documentation/hal-usage/). You need to be on the MSKCC network to access.
+- Very useful [intro to Docker for data science](https://www.youtube.com/watch?v=GOW6yQpxOIg). Worth the time.
+
+## Errors and Troubleshooting
 
 Some errors I have seen and their fixes:
 
@@ -59,7 +173,7 @@ tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:1052] failed to find libcud
 tensorflow/stream_executor/dso_loader.cc:105] successfully opened CUDA library libcurand.so locally
 ```
 
-**Fix**: follow the steps in [GPU things](https://github.com/ratschlab/lab/wiki/TensorFlow#gpu-things), specifically make sure `LD_LIBRARY_PATH` is set. You can try to make sure `libcuda.so.1` has been linked/found with
+**Fix**: Make sure `LD_LIBRARY_PATH` is set. You can try to make sure `libcuda.so.1` has been linked/found with
 ```
 ldconfig -p | grep libcuda
 ```
@@ -149,3 +263,8 @@ Aborted
 qsub -I -q active -l nodes=1:gpus=1:gtxtitan:docker:shared
 ```
 See also [this issue, sort of](https://github.com/tensorflow/tensorflow/issues/1534).
+
+# Authors
+
+- Gideon Dresdner
+- Stephanie Hyland
