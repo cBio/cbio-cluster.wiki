@@ -4,11 +4,11 @@
 2. `module load Anaconda cudnn/7.0 cuda/7.5`
 3. `nvidia-smi`. Figure out which GPU you want to use (the one which is being used the least) and run `export CUDA_VISIBLE_DEVICES=gpu_number`. Where `gpu_number` is the GPU you want to use.
 4. Either:
-  a. Build your own image by copying the [Dockerfile](#Dockerfile) to a file named "Dockerfile" in your project, `cd`ing into your project's directory and running
+  * Build your own image by copying the [Dockerfile](#Dockerfile) to a file named "Dockerfile" in your project, `cd`ing into your project's directory and running
   ```
   docker build -t username:tagname .
   ```
-  b. Or, just use a prebuilt image `gideonite/hal-tf`. As of today <June 15, 2016> there is no centralized DockerHub directory (TODO).
+  * Or, just use a prebuilt image `gideonite/hal-tf`. As of today <June 15, 2016> there is no centralized DockerHub directory (TODO).
 5. Copy [the script](# Docker Run Script) and use it to run the image. Namely,
 ```
 docker_run_gpu.sh -v /path/to/your-code-or-data:/mnt/whereever -it docker-img-tag progname
