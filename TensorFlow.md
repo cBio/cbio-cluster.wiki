@@ -55,7 +55,7 @@ RUN curl -O https://bootstrap.pypa.io/get-pip.py && \
 
 # scikit learn is required for skflow
 RUN pip install scikit-learn \
-    h5py \
+    h5py
 
 # jupyter is commonly used as a tool for interactive development. Many machine learners use it.
 RUN pip --no-cache-dir install \
