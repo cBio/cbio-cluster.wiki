@@ -1,6 +1,6 @@
 # tl;dr
 
-1. `qsub -I -l nodes=1:gpus=1:gtxtitan:docker` to get a docker enabled Titan GPU. Become a member of the docker group if you are not one already. Run `group $USER` to find out.
+1. `qsub -I -l nodes=1:gpus=1:gtxtitan:docker` to get a docker enabled Titan GPU. Become a member of the docker group if you are not one already. Run `groups $USER` to find out.
 2. `module load Anaconda cudnn/7.0 cuda/7.5`
 3. `nvidia-smi`. Figure out which GPU you want to use (the one which is being used the least) and run `export CUDA_VISIBLE_DEVICES=gpu_number`. Where `gpu_number` is the GPU you want to use.
 4. Either:
