@@ -8,7 +8,7 @@
   ```
   docker build -t username:tagname .
   ```
-  * Or, just use a prebuilt image `gideonite/hal-tf`. As of today <June 15, 2016> there is no centralized DockerHub directory (TODO).
+  * Or, just use a prebuilt image `gideonitemd/hal-tf`. As of today <June 15, 2016> there is no centralized DockerHub directory (TODO).
 5. Copy [the script](# Docker Run Script) and use it to run the image. Namely,
 ```
 docker_run_gpu.sh -v /path/to/your-code-or-data:/mnt/whereever -it docker-img-tag progname
